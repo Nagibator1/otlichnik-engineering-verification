@@ -18,7 +18,11 @@ import re
 import stat
 import sys
 
-from savings import in_includes_cache
+try:
+    from savings import in_includes_cache
+except ImportError:
+    def in_includes_cache(_prov: str) -> bool:
+        return False
 
 DEFAULT_LOG = Path(__file__).absolute().parents[1] / ".cache" / "openrouter_calls.jsonl"
 EXTENSIONS = {".json", ".jsonl", ".ndjson", ".log"}

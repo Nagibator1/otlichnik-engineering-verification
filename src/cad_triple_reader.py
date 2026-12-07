@@ -72,7 +72,8 @@ def merge_trio_votes(
             for idx, cl in enumerate(clusters):
                 if idx in used_clusters:
                     continue
-                c = min(dm._pair_cost(cl["rep"], feat), dm._pair_cost(feat, cl["rep"]))
+                # P0-13: симметричный max(), чтобы неподтверждённый допуск/шаг (cost=0.40) от 1 модели не протаскивался в кворум!
+                c = max(dm._pair_cost(cl["rep"], feat), dm._pair_cost(feat, cl["rep"]))
                 if c < best_cost:
                     best_cost = c
                     best_idx = idx
