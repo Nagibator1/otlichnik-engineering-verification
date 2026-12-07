@@ -23,7 +23,7 @@ def test_trio_quorum_filters_hallucination() -> None:
             dm.CadFeature("hole_array", 11.0, count=4, raw="4 отв. ⌀11"),
         ],
         "kimi": [
-            dm.CadFeature("bore", 38.0, extra="", raw="⌀38"),
+            dm.CadFeature("bore", 38.0, extra="H7", raw="⌀38H7"),
             dm.CadFeature("hole_array", 11.0, count=4, raw="4 отв. ⌀11"),
             dm.CadFeature("fillet", 10.0, raw="R10"),
         ],
