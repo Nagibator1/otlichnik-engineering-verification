@@ -68,7 +68,7 @@ def merge_trio_votes(
         used_clusters: set[int] = set()
         for feat in feats:
             best_idx = -1
-            best_cost = 0.42
+            best_cost = 0.35  # P0-10: порог кластеризации строго < 0.35 (partial), чтобы расхождение фасок (0.40) не склеивалось!
             for idx, cl in enumerate(clusters):
                 if idx in used_clusters:
                     continue

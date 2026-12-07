@@ -9,5 +9,11 @@
    - Full statistical evaluation (paired cluster bootstrap by source part, `30 dev / 70 holdout`, 1,100 clean/mutated instances) is the core work of the grant.
 
 3. **Standalone Dependencies:**
-   - Deterministic verification (`cad_drawmind_verify.py`) and all 4 test suites (`tests/test_*.py`) run fully offline with only `pymupdf` (`pip install -r requirements.txt`) and zero API keys.
+   - Deterministic verification (`cad_drawmind_verify.py`), offline replay (`replay_benchmark.py`), and all 4 test suites (`tests/test_*.py`) run fully offline with only `pymupdf` (`pip install -r requirements.txt`) and zero API keys.
    - Live cloud VLM calls in `cad_vlm_bench.py` / `cad_triple_reader.py` integrate with Otlichnik's internal `providers.py` / `keystore.py` (excluded from this public showcase for credential safety); local VLM runs use standard Ollama HTTP API (`http://127.0.0.1:11434/api/chat`).
+
+4. **Historical Evaluator Versioning & Offline Replay Scope:**
+   - The saved single-VLM pre-pilot reports (`vlm_benchmark_api.json`, `vlm_benchmark_local.json`) were recorded under evaluator `v0.1`, where `extract_spec_features` counted 1 chamfer per shaft step (e.g., 3/4/4/3 chamfers on КП401/402/404/405).
+   - In `v0.2` (current `src/cad_drawmind_verify.py`), `extract_spec_features` was upgraded to count exact geometric outer step edges (`left_outer + right_outer`), matching the 4/5/5/4 chamfers rendered on the KOMPAS-3D drawings and extracted by the Triple-Reader.
+   - `src/replay_benchmark.py` re-evaluates the saved structured Triple-Reader outputs (`confirmed` and `union`) against the current `v0.2` ground-truth `partspec.json` (`Quorum macro-F1 = 0.93558`, `Union macro-F1 = 0.87458`), rather than re-running live VLM APIs or re-clustering raw per-model JSON strings. All grant-funded benchmark runs (`N >= 50` dev/holdout) will freeze a single evaluator version (`>= v0.2`) and store full per-model raw responses for end-to-end replay.
+   - Note on partial credit: partial feature matches (`0.35 <= cost < 0.99`, such as mismatched fit grade or chamfer count) receive `0.5` weight in Recall/Precision/F1 (`cad_vlm_bench.score_features_vs_spec`) while strictly failing deterministic verification (`ok=False` in `cad_drawmind_verify.py`).
