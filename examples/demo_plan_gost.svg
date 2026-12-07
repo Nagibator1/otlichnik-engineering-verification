@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="-8100.0 -14100.0 21000.0 29700.0" font-family="sans-serif" role="img">
+<title>План комнаты</title>
+<rect x="-8100.0" y="-14100.0" width="21000.0" height="29700.0" fill="#ffffff"/>
+<g id="AXES">
+<line x1="0.0" y1="500.0" x2="0.0" y2="-4700.0" stroke="#0f172a" stroke-width="18.0" stroke-dasharray="300.0 200.0"/>
+<circle cx="0.0" cy="-4700.0" r="300.0" fill="none" stroke="#0f172a" stroke-width="18.0"/>
+<text x="-200.0" y="-4600.0" font-size="200.0" fill="#0f172a">1</text>
+<line x1="-500.0" y1="-0.0" x2="6500.0" y2="-0.0" stroke="#0f172a" stroke-width="18.0" stroke-dasharray="300.0 200.0"/>
+<circle cx="6500.0" cy="-0.0" r="300.0" fill="none" stroke="#0f172a" stroke-width="18.0"/>
+<text x="6300.0" y="100.0" font-size="200.0" fill="#0f172a">А</text>
+</g>
+<g id="WALLS">
+<line x1="0.0" y1="-100.0" x2="900.0" y2="-100.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="0.0" y1="100.0" x2="900.0" y2="100.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="1800.0" y1="-100.0" x2="6000.0" y2="-100.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="1800.0" y1="100.0" x2="6000.0" y2="100.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="5900.0" y1="-0.0" x2="5900.0" y2="-4200.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="6100.0" y1="-0.0" x2="6100.0" y2="-4200.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="0.0" y1="-4300.0" x2="2200.0" y2="-4300.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="0.0" y1="-4100.0" x2="2200.0" y2="-4100.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="3800.0" y1="-4300.0" x2="6000.0" y2="-4300.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="3800.0" y1="-4100.0" x2="6000.0" y2="-4100.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="-100.0" y1="-0.0" x2="-100.0" y2="-4200.0" stroke="#0f172a" stroke-width="50.0"/>
+<line x1="100.0" y1="-0.0" x2="100.0" y2="-4200.0" stroke="#0f172a" stroke-width="50.0"/>
+</g>
+<g id="PARTITIONS">
+<line x1="4150.0" y1="-0.0" x2="4150.0" y2="-1600.0" stroke="#0f172a" stroke-width="25.0"/>
+<line x1="4250.0" y1="-0.0" x2="4250.0" y2="-1600.0" stroke="#0f172a" stroke-width="25.0"/>
+</g>
+<g id="DOORS">
+<line x1="900.0" y1="-0.0" x2="1800.0" y2="-0.0" stroke="#0f172a" stroke-width="35.0"/>
+</g>
+<g id="WINDOWS">
+<line x1="2200.0" y1="-4200.0" x2="3800.0" y2="-4200.0" stroke="#0f172a" stroke-width="35.0"/>
+</g>
+<g id="DIMENSIONS">
+<line x1="0.0" y1="900.0" x2="6000.0" y2="900.0" stroke="#0f172a" stroke-width="18.0"/>
+<line x1="-100.0" y1="1000.0" x2="100.0" y2="800.0" stroke="#0f172a" stroke-width="18.0"/>
+<line x1="5900.0" y1="1000.0" x2="6100.0" y2="800.0" stroke="#0f172a" stroke-width="18.0"/>
+<text x="3000.0" y="700.0" font-size="250.0" fill="#0f172a">6000</text>
+</g>
+<g id="LABELS">
+<text x="2300.0" y="-2100.0" font-size="350.0" fill="#0f172a">Комната</text>
+</g>
+<g id="FRAME_GOST">
+<line x1="-6100.0" y1="15100.0" x2="12400.0" y2="15100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="12400.0" y1="15100.0" x2="12400.0" y2="-13600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="12400.0" y1="-13600.0" x2="-6100.0" y2="-13600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="-13600.0" x2="-6100.0" y2="15100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="15100.0" x2="12400.0" y2="15100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="12400.0" y1="15100.0" x2="12400.0" y2="9600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="12400.0" y1="9600.0" x2="-6100.0" y2="9600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="9600.0" x2="-6100.0" y2="15100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="400.0" y1="15100.0" x2="400.0" y2="9600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="400.0" y1="11100.0" x2="12400.0" y2="11100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="400.0" y1="13600.0" x2="12400.0" y2="13600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="7400.0" y1="15100.0" x2="7400.0" y2="11100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="7400.0" y1="13100.0" x2="12400.0" y2="13100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="7400.0" y1="11600.0" x2="8900.0" y2="11600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="8900.0" y1="13100.0" x2="8900.0" y2="11100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="10600.0" y1="13100.0" x2="10600.0" y2="11100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="10400.0" y1="13600.0" x2="10400.0" y2="13100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="7900.0" y1="13100.0" x2="7900.0" y2="11600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="8400.0" y1="13100.0" x2="8400.0" y2="11600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="14600.0" x2="400.0" y2="14600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="14100.0" x2="400.0" y2="14100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="13600.0" x2="400.0" y2="13600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="13100.0" x2="400.0" y2="13100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="12600.0" x2="400.0" y2="12600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="12100.0" x2="400.0" y2="12100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="11600.0" x2="400.0" y2="11600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="11100.0" x2="400.0" y2="11100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="10600.0" x2="400.0" y2="10600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-6100.0" y1="10100.0" x2="400.0" y2="10100.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-5400.0" y1="12100.0" x2="-5400.0" y2="9600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-4400.0" y1="15100.0" x2="-4400.0" y2="9600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-2100.0" y1="15100.0" x2="-2100.0" y2="9600.0" stroke="#0f172a" stroke-width="35.0"/>
+<line x1="-600.0" y1="15100.0" x2="-600.0" y2="9600.0" stroke="#0f172a" stroke-width="35.0"/>
+<text x="-6000.0" y="12000.0" font-size="200.0" fill="#0f172a" textLength="500.0" lengthAdjust="spacingAndGlyphs">Изм.</text>
+<text x="-5300.0" y="12000.0" font-size="200.0" fill="#0f172a">Лист</text>
+<text x="-4300.0" y="12000.0" font-size="200.0" fill="#0f172a">№ докум.</text>
+<text x="-2000.0" y="12000.0" font-size="200.0" fill="#0f172a">Подп.</text>
+<text x="-500.0" y="12000.0" font-size="200.0" fill="#0f172a">Дата</text>
+<text x="-6000.0" y="12500.0" font-size="200.0" fill="#0f172a">Разраб.</text>
+<text x="-6000.0" y="13000.0" font-size="200.0" fill="#0f172a">Пров.</text>
+<text x="-6000.0" y="13500.0" font-size="200.0" fill="#0f172a" textLength="1500.0" lengthAdjust="spacingAndGlyphs">Т. контр.</text>
+<text x="-6000.0" y="14500.0" font-size="200.0" fill="#0f172a" textLength="1500.0" lengthAdjust="spacingAndGlyphs">Н. контр.</text>
+<text x="-6000.0" y="15000.0" font-size="200.0" fill="#0f172a">Утв.</text>
+<text x="7500.0" y="11500.0" font-size="200.0" fill="#0f172a">Лит.</text>
+<text x="9000.0" y="11500.0" font-size="200.0" fill="#0f172a">Масса</text>
+<text x="10700.0" y="11500.0" font-size="200.0" fill="#0f172a">Масштаб</text>
+<text x="7500.0" y="13500.0" font-size="200.0" fill="#0f172a">Лист</text>
+<text x="10500.0" y="13500.0" font-size="200.0" fill="#0f172a">Листов</text>
+<text x="500.0" y="12500.0" font-size="500.0" fill="#0f172a">План комнаты</text>
+<text x="10700.0" y="12500.0" font-size="350.0" fill="#0f172a" textLength="1600.0" lengthAdjust="spacingAndGlyphs">1:100</text>
+<text x="9100.0" y="13500.0" font-size="250.0" fill="#0f172a">1</text>
+<text x="11900.0" y="13500.0" font-size="250.0" fill="#0f172a">1</text>
+</g>
+</svg>
