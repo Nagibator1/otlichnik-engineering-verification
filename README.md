@@ -11,15 +11,22 @@ src/
   cad_drawmind_verify.py    # Deterministic PDF <-> PartSpec JSON Hungarian bipartite matcher (0 LLM tokens)
   cad_vlm_bench.py          # 6-VLM GOST/ESKD drawing benchmark harness & Dual-Reader merger
   cad_triple_reader.py      # Parallel 3-model Triple-Reader (qwen4-max + kimi-k2.5 + local MechVL-4B-RL) with >=2/3 quorum
+  replay_benchmark.py       # Offline re-scorer reproducing Quorum F1=0.936 & Union F1=0.875 from saved JSONs (0 API calls)
   kimi_grant_telemetry.py   # Reproducible OpenRouter/Kimi call, token, and USD telemetry aggregator
   red_team_critic.py        # SEC-2 dual-critic AND-gate & self-learning critic lesson store
   cad_dxf_layers.py         # SPDS / GOST 21.501 architectural DXF/SVG exporter (secondary engineering track)
+benchmark/
+  parts/                    # 15 anonymized GOST/ESKD benchmark parts (15 PDFs, 15 partspec.json, 6 PNGs)
+  results/                  # Raw JSON reports (deterministic_verification, triple_reader, vlm_benchmark_api/local)
 tests/
   test_cad_drawmind_verify.py  # Hungarian matching, GOST glyph normalization, mutation tests (-O)
   test_cad_vlm_bench.py        # Loose JSON parser, scoring, Dual-Reader union tests (-O)
   test_cad_triple_reader.py    # 3-model quorum hallucination filtering & graceful degradation (-O)
+  test_regressions.py          # 9 P0 algorithmic regression tests (fits, quorum abstention, chamfers, parse_error, phantoms)
 docs/
   PREREG_PROTOCOL.md        # Pre-registered H1/H2 hypotheses, 12-config ablation, dev/holdout split, cluster-bootstrap protocol
+  PREREG_MANIFEST.json      # SHA-256 integrity manifest for all benchmark PDFs, PartSpecs, PNGs, and result JSONs
+  LIMITATIONS.md            # Explicit scope boundaries & non-claims (N=6 pilot, STEP/B-Rep roadmap, standalone API notes)
   telemetry_2026-12-07.md   # Verified OpenRouter/Kimi usage telemetry (403 Kimi calls, 6.28M tokens, $15.27)
 examples/
   demo_plan_gost.svg        # Sample GOST/SPDS vector output
@@ -50,13 +57,25 @@ Evaluated on 6 diverse raster GOST/ESKD engineering drawings (32 labeled feature
 | 7 | `ollama:MechVL-4B-RL` (`Q4_K_M`) | Local RTX 4070 | 0.528 | 0.587 | 0.543 | **16.9 s (2.8 s/sheet)** | $0 cloud |
 | 8 | `qwen/qwen3-vl-8b-instruct` | OpenRouter API | 0.444 | 0.611 | 0.497 | 27.5 s | $0.0061 |
 
-## Quickstart (Reproduce Tests Locally)
-Requires Python 3.11+ (no API keys required to run deterministic unit & mutation tests):
+## Quickstart (Reproduce Everything Locally — 0 API Keys Required)
+Requires Python 3.11+ and `pymupdf` (`requirements.txt`):
 ```bash
-python -O tests/test_cad_drawmind_verify.py
-python -O tests/test_cad_vlm_bench.py
-python -O tests/test_cad_triple_reader.py
+pip install -r requirements.txt
+
+# 1. Run all 16 standalone unit, mutation & P0 regression tests (-O)
+python -B -O tests/test_cad_drawmind_verify.py
+python -B -O tests/test_cad_vlm_bench.py
+python -B -O tests/test_cad_triple_reader.py
+python -B -O tests/test_regressions.py
+
+# 2. Reproduce 15/15 deterministic PDF <-> PartSpec verification (61/61 features, 0 LLM tokens)
+python -B -O -X utf8 src/cad_drawmind_verify.py benchmark/parts
+
+# 3. Offline replay of saved Triple-Reader outputs -> confirms Quorum F1=0.936 & Union F1=0.875
+python -B -O -X utf8 src/replay_benchmark.py
 ```
+
+See `docs/LIMITATIONS.md` for explicit scope boundaries and `docs/PREREG_MANIFEST.json` for SHA-256 dataset checksums.
 
 ## License
 MIT License — see `LICENSE`. All benchmark drawings and specifications published in this repository are anonymized, author-generated synthetic GOST/ESKD artifacts.

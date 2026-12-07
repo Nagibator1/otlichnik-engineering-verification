@@ -18,11 +18,7 @@ import re
 import stat
 import sys
 
-try:
-    from savings import in_includes_cache
-except ImportError:
-    def in_includes_cache(provider: str = "", model: str = "") -> bool:
-        return True
+from savings import in_includes_cache
 
 DEFAULT_LOG = Path(__file__).absolute().parents[1] / ".cache" / "openrouter_calls.jsonl"
 EXTENSIONS = {".json", ".jsonl", ".ndjson", ".log"}

@@ -1,0 +1,289 @@
+{
+  "parts": [
+    "01_Вал_ступенчатый_КП401",
+    "02_Колесо_зубчатое_КП402",
+    "03_Корпус_подшипника_КП403",
+    "04_Стакан_подшипника_КП404",
+    "05_Шпиндель_с_лысками_КП405",
+    "08_Плита_опорная_КП408"
+  ],
+  "models": {
+    "ollama:gemma4:12b": {
+      "avg_recall": 0.6052,
+      "avg_precision": 0.5994,
+      "avg_f1": 0.5959,
+      "total_sec": 28.89,
+      "total_cost_usd": 0.0,
+      "rows": [
+        {
+          "part": "01_Вал_ступенчатый_КП401",
+          "sec": 3.24,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 6,
+          "predicted": 10,
+          "matched": 1,
+          "partial": 1,
+          "recall": 0.25,
+          "precision": 0.15,
+          "f1": 0.1875,
+          "miss": [
+            "⌀36k6",
+            "8",
+            "3 фасок 1.6×45°",
+            "R1.6"
+          ],
+          "partial_list": [
+            "⌀28k6!=⌀28h6"
+          ],
+          "extra": [
+            "⌀46",
+            "4 фасок 1×45°",
+            "R4",
+            "R16",
+            "R16",
+            "R2.5",
+            "R2.5",
+            "4"
+          ]
+        },
+        {
+          "part": "02_Колесо_зубчатое_КП402",
+          "sec": 2.75,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 6,
+          "predicted": 6,
+          "matched": 3,
+          "partial": 0,
+          "recall": 0.5,
+          "precision": 0.5,
+          "f1": 0.5,
+          "miss": [
+            "⌀30H7",
+            "8Js9",
+            "4 фасок 1.6×45°"
+          ],
+          "partial_list": [],
+          "extra": [
+            "⌀33.3+0.2",
+            "⌀80h11",
+            "5 фасок 16×45°"
+          ]
+        },
+        {
+          "part": "03_Корпус_подшипника_КП403",
+          "sec": 3.32,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 4,
+          "predicted": 4,
+          "matched": 4,
+          "partial": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "f1": 1.0,
+          "miss": [],
+          "partial_list": [],
+          "extra": []
+        },
+        {
+          "part": "04_Стакан_подшипника_КП404",
+          "sec": 6.38,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 6,
+          "predicted": 7,
+          "matched": 3,
+          "partial": 2,
+          "recall": 0.6667,
+          "precision": 0.5714,
+          "f1": 0.6154,
+          "miss": [
+            "4 фасок 1.6×45°"
+          ],
+          "partial_list": [
+            "⌀92h7!=⌀92",
+            "⌀72H7!=⌀72"
+          ],
+          "extra": [
+            "⌀86",
+            "5 фасок 16×45°"
+          ]
+        },
+        {
+          "part": "05_Шпиндель_с_лысками_КП405",
+          "sec": 8.55,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 7,
+          "predicted": 4,
+          "matched": 1,
+          "partial": 1,
+          "recall": 0.2143,
+          "precision": 0.375,
+          "f1": 0.2727,
+          "miss": [
+            "⌀28k6",
+            "⌀16H7",
+            "1 фасок 1×45°",
+            "3 фасок 1.6×45°",
+            "R1.6"
+          ],
+          "partial_list": [
+            "⌀36h6!=⌀36H7"
+          ],
+          "extra": [
+            "4 фасок 16×45°",
+            "R16"
+          ]
+        },
+        {
+          "part": "08_Плита_опорная_КП408",
+          "sec": 4.65,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 3,
+          "predicted": 3,
+          "matched": 3,
+          "partial": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "f1": 1.0,
+          "miss": [],
+          "partial_list": [],
+          "extra": []
+        }
+      ]
+    },
+    "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M": {
+      "avg_recall": 0.5278,
+      "avg_precision": 0.5873,
+      "avg_f1": 0.5427,
+      "total_sec": 16.92,
+      "total_cost_usd": 0.0,
+      "rows": [
+        {
+          "part": "01_Вал_ступенчатый_КП401",
+          "sec": 1.94,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 6,
+          "predicted": 0,
+          "matched": 0,
+          "partial": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "miss": [
+            "M20x1.5",
+            "⌀28k6",
+            "⌀36k6",
+            "8",
+            "3 фасок 1.6×45°",
+            "R1.6"
+          ],
+          "partial_list": [],
+          "extra": []
+        },
+        {
+          "part": "02_Колесо_зубчатое_КП402",
+          "sec": 4.15,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 6,
+          "predicted": 6,
+          "matched": 6,
+          "partial": 0,
+          "recall": 1.0,
+          "precision": 1.0,
+          "f1": 1.0,
+          "miss": [],
+          "partial_list": [],
+          "extra": []
+        },
+        {
+          "part": "03_Корпус_подшипника_КП403",
+          "sec": 2.28,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 4,
+          "predicted": 2,
+          "matched": 2,
+          "partial": 0,
+          "recall": 0.5,
+          "precision": 1.0,
+          "f1": 0.6667,
+          "miss": [
+            "⌀64",
+            "R10"
+          ],
+          "partial_list": [],
+          "extra": []
+        },
+        {
+          "part": "04_Стакан_подшипника_КП404",
+          "sec": 4.66,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 6,
+          "predicted": 7,
+          "matched": 6,
+          "partial": 0,
+          "recall": 1.0,
+          "precision": 0.8571,
+          "f1": 0.9231,
+          "miss": [],
+          "partial_list": [],
+          "extra": [
+            "⌀136H7"
+          ]
+        },
+        {
+          "part": "05_Шпиндель_с_лысками_КП405",
+          "sec": 1.71,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 7,
+          "predicted": 0,
+          "matched": 0,
+          "partial": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "miss": [
+            "⌀36h6",
+            "⌀28k6",
+            "M18x1.5",
+            "⌀16H7",
+            "1 фасок 1×45°",
+            "3 фасок 1.6×45°",
+            "R1.6"
+          ],
+          "partial_list": [],
+          "extra": []
+        },
+        {
+          "part": "08_Плита_опорная_КП408",
+          "sec": 2.18,
+          "cost_usd": 0.0,
+          "error": null,
+          "expected": 3,
+          "predicted": 3,
+          "matched": 2,
+          "partial": 0,
+          "recall": 0.6667,
+          "precision": 0.6667,
+          "f1": 0.6667,
+          "miss": [
+            "⌀40H7"
+          ],
+          "partial_list": [],
+          "extra": [
+            "⌀4H7"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -147,7 +147,8 @@ def extract_spec_features(spec: dict) -> list[CadFeature]:
         op = f.get("op", "")
         if op == "shaft":
             seen_shaft_fits: set[tuple[float, str]] = set()
-            for st in f.get("steps") or ():
+            steps = list(f.get("steps") or ())
+            for idx, st in enumerate(steps):
                 d_val = float(st.get("d") or st.get("diameter") or 0)
                 fit = _norm_fit(st.get("fit") or st.get("tol") or "")
                 thr = str(st.get("thread") or "")
@@ -172,7 +173,13 @@ def extract_spec_features(spec: dict) -> list[CadFeature]:
                     feats.append(CadFeature(kind="rough", value=_num(str(st["ra_left"])), raw=f"Ra {st['ra_left']}"))
                 if st.get("ra_right"):
                     feats.append(CadFeature(kind="rough", value=_num(str(st["ra_right"])), raw=f"Ra {st['ra_right']}"))
-                for ck in ("chamfer", "chamfer_left", "chamfer_right", "chamfer_l", "chamfer_r"):
+                if st.get("chamfer"):
+                    # Геометрически точный подсчёт наружных кромок ступени (левый/правый торец или уступ вниз)
+                    prev_d = float(steps[idx - 1].get("d") or steps[idx - 1].get("diameter") or 0) if idx > 0 else 0.0
+                    next_d = float(steps[idx + 1].get("d") or steps[idx + 1].get("diameter") or 0) if idx + 1 < len(steps) else 0.0
+                    outer_edges = (1 if (idx == 0 or prev_d < d_val) else 0) + (1 if (idx + 1 == len(steps) or next_d < d_val) else 0)
+                    _add_chamfer(st["chamfer"], max(1, outer_edges))
+                for ck in ("chamfer_left", "chamfer_right", "chamfer_l", "chamfer_r"):
                     if st.get(ck):
                         _add_chamfer(st[ck], 1)
                 for fk in ("fillet", "fillet_left", "fillet_right", "fillet_l", "fillet_r"):
@@ -475,8 +482,8 @@ def _pair_cost(sf: CadFeature, pc: CadFeature) -> float:
         if sf.count != pc.count:
             cost += 0.45  # диаметр совпал, но число отверстий другое!
     elif sf.kind == "chamfer":
-        # P0-05: расхождение числа фасок (напр. 4 фаски vs 1) — частичное совпадение (>= 0.35), а не 100% ОК!
-        if sf.count > 1 and pc.count < sf.count:
+        # P0-05 + P0-07: любое расхождение числа фасок в обе стороны (4 vs 1 и 1 vs 4) — частичное совпадение (>= 0.35)!
+        if sf.count != pc.count:
             cost += 0.40
     elif sf.kind in ("bore", "fit_diam", "keyway"):
         # P0-01: в ЕСКД/ISO 286 регистр поля допуска критичен (H7 != h7 — отверстие vs вал)!
@@ -499,15 +506,22 @@ def verify_pdf_vs_spec(pdf_path: str | Path, spec: dict) -> dict:
     spec_feats = extract_spec_features(spec)
     pdf_callouts = extract_pdf_callouts(pdf_path)
 
+    _CRITICAL_EXTRA_KINDS = {"thread", "hole_array", "keyway", "gear_m", "gear_z"}
+
     if not spec_feats:
+        # P0-08: даже при пустом PartSpec критические фантомные выноски в PDF блокируют ok=False!
+        extra_critical = [
+            asdict(pc) for pc in pdf_callouts if pc.kind in _CRITICAL_EXTRA_KINDS
+        ]
         return {
-            "ok": True,
+            "ok": len(extra_critical) == 0,
             "pdf": str(pdf_path),
             "expected": 0,
             "extracted": len(pdf_callouts),
             "matched": 0,
             "partial": [],
             "missing_in_pdf": [],
+            "extra_in_pdf": extra_critical,
             "recall": 1.0,
         }
 
@@ -546,7 +560,6 @@ def verify_pdf_vs_spec(pdf_path: str | Path, spec: dict) -> dict:
 
     # P0-06: двусторонняя проверка — критические фантомные выноски в PDF (резьба, массив отверстий, шпонка, зубчатый венец),
     # которых нет в 3D partspec.json, фиксируются в extra_in_pdf и блокируют ok=False!
-    _CRITICAL_EXTRA_KINDS = {"thread", "hole_array", "keyway", "gear_m", "gear_z"}
     extra_critical = [
         asdict(pdf_callouts[j])
         for j in range(n_p)

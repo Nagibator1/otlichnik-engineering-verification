@@ -120,7 +120,9 @@ def _call_one(mspec: str, img_path: Path) -> tuple[str, list[dm.CadFeature], flo
             raw, sec, cost = vb.call_openrouter_vlm(mspec.split(":", 1)[1], img_path)
         else:
             raise ValueError(f"Unknown model spec: {mspec}")
-        parsed = vb._parse_json_loose(raw)
+        parsed, parse_ok = vb.parse_json_with_status(raw)
+        if not parse_ok:
+            return mspec, [], sec, cost, "parse_error: malformed or non-JSON VLM output"
         feats = vb.vlm_json_to_features(parsed)
         return mspec, feats, sec, cost, None
     except Exception as exc:
@@ -148,7 +150,13 @@ def read_drawing_trio(
             model_preds[mspec] = feats
             total_cost += cost
             if err:
-                st = "timeout" if "timed out" in err.lower() or "timeout" in err.lower() else "error"
+                el = err.lower()
+                if el.startswith("parse_error"):
+                    st = "parse_error"
+                elif "timed out" in el or "timeout" in el:
+                    st = "timeout"
+                else:
+                    st = "error"
             elif not feats:
                 st = "empty"
             else:

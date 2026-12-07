@@ -1,0 +1,165 @@
+{
+  "generated_at": "2026-12-07",
+  "files": {
+    "benchmark/parts/01_Вал_ступенчатый_КП401/01_Вал_ступенчатый_КП401.pdf": {
+      "bytes": 89903,
+      "sha256": "a1f571080b8de025e3814f526c918b0d2eb69e78cd374218b24202699a4074da"
+    },
+    "benchmark/parts/01_Вал_ступенчатый_КП401/01_Вал_ступенчатый_КП401_drawing.png": {
+      "bytes": 160489,
+      "sha256": "5f8c93196779da60d1c351ab891d370b65fde46d9d36ff0c618188c0fa08538a"
+    },
+    "benchmark/parts/01_Вал_ступенчатый_КП401/partspec.json": {
+      "bytes": 2393,
+      "sha256": "01d2318ada7f014914eea663c31dbf0a22a7b9817b62cffe457269148619567c"
+    },
+    "benchmark/parts/02_Колесо_зубчатое_КП402/02_Колесо_зубчатое_КП402.pdf": {
+      "bytes": 152274,
+      "sha256": "494f59934e809e80a6af2f74fd47368bc8cba6d2da5435041a886cf17c8cf4d1"
+    },
+    "benchmark/parts/02_Колесо_зубчатое_КП402/02_Колесо_зубчатое_КП402_drawing.png": {
+      "bytes": 410424,
+      "sha256": "96b39bd9ee77b26f04e3d841bf57d5501c38b5aa3ad761993b2255d8c1f3c2e7"
+    },
+    "benchmark/parts/02_Колесо_зубчатое_КП402/partspec.json": {
+      "bytes": 2098,
+      "sha256": "c22c2ae832dbc2963e7d62667a1683fd7a5a0a51c9314aa714e542fbf7639f22"
+    },
+    "benchmark/parts/03_Корпус_подшипника_КП403/03_Корпус_подшипника_КП403.pdf": {
+      "bytes": 83569,
+      "sha256": "65fca66d37fa040e9ddf28ae4621a895f28819cd15c8ab67ec61ebefb1323151"
+    },
+    "benchmark/parts/03_Корпус_подшипника_КП403/03_Корпус_подшипника_КП403_drawing.png": {
+      "bytes": 179204,
+      "sha256": "654c8d93d6ba06eea20e00bc989129021de1f4ed9d45d0018de6a93c743229ce"
+    },
+    "benchmark/parts/03_Корпус_подшипника_КП403/partspec.json": {
+      "bytes": 1835,
+      "sha256": "5b46d85d9f5d78959d4ec9e414e7d0b4a2989e7ff4288a56d4cf5d3a7581429f"
+    },
+    "benchmark/parts/04_Стакан_подшипника_КП404/04_Стакан_подшипника_КП404.pdf": {
+      "bytes": 78756,
+      "sha256": "7344dd9248fe737545b80018a1bc74c1a635acb680ffb0438b472d3eb4b96c3b"
+    },
+    "benchmark/parts/04_Стакан_подшипника_КП404/04_Стакан_подшипника_КП404_drawing.png": {
+      "bytes": 302528,
+      "sha256": "34281630c947dbeb6d93dd835266e3079855e45c6035855e17efcb9aad3e3420"
+    },
+    "benchmark/parts/04_Стакан_подшипника_КП404/partspec.json": {
+      "bytes": 2055,
+      "sha256": "efc79cd3462998a691eb299904ad40d4500182274b289e1d34b9dfdb1b2a6aef"
+    },
+    "benchmark/parts/05_Шпиндель_с_лысками_КП405/05_Шпиндель_с_лысками_КП405.pdf": {
+      "bytes": 86533,
+      "sha256": "c635115aedbeb037281d19bb05405fe2a0454d98331c4316f4934e99ddac4371"
+    },
+    "benchmark/parts/05_Шпиндель_с_лысками_КП405/05_Шпиндель_с_лысками_КП405_drawing.png": {
+      "bytes": 178822,
+      "sha256": "1017aa05ff73a42524ea710114b9e4fb9a43b128227095ed369202704e2c9d83"
+    },
+    "benchmark/parts/05_Шпиндель_с_лысками_КП405/partspec.json": {
+      "bytes": 2867,
+      "sha256": "3679bd3f188cfb90b87b926a2ddf63dee82d5679bb2489b3be903b725fd77370"
+    },
+    "benchmark/parts/06_Фланец_присоединительный_КП406/06_Фланец_присоединительный_КП406.pdf": {
+      "bytes": 77997,
+      "sha256": "ec5cbef20daa28b810111ff9b40c12e12956c38fd0ea2ba847c2bc4f81b2329b"
+    },
+    "benchmark/parts/06_Фланец_присоединительный_КП406/partspec.json": {
+      "bytes": 2411,
+      "sha256": "760795b717a6ba92e82865853534c79115d8e19c57f5d634ec68dfd69b0aa482"
+    },
+    "benchmark/parts/07_Крышка_глухая_КП407/07_Крышка_глухая_КП407.pdf": {
+      "bytes": 77394,
+      "sha256": "c2980123b93343ed9c560b176093832ce6eeaad99d88b1e1721726bcc88bc161"
+    },
+    "benchmark/parts/07_Крышка_глухая_КП407/partspec.json": {
+      "bytes": 1869,
+      "sha256": "58ad95c6f2c30a48b763a830a7aa195a073567e324ac2de565f2335cd1fcc552"
+    },
+    "benchmark/parts/08_Плита_опорная_КП408/08_Плита_опорная_КП408.pdf": {
+      "bytes": 76373,
+      "sha256": "a49b826573ee4ff0c4d68a84021dd8d4aab3eb9ff76ef019805b82bba4fbcfcd"
+    },
+    "benchmark/parts/08_Плита_опорная_КП408/08_Плита_опорная_КП408_drawing.png": {
+      "bytes": 147452,
+      "sha256": "51ce28ecb6926ba9301764ff3876b8878ef50f49f5db54b9fffe11c65125bfab"
+    },
+    "benchmark/parts/08_Плита_опорная_КП408/partspec.json": {
+      "bytes": 1528,
+      "sha256": "5ab1e2ae95e1775241048ac1e74041a61c89db37a265b1293ee6cebb017a7f30"
+    },
+    "benchmark/parts/09_Втулка_бронзовая_КП409/09_Втулка_бронзовая_КП409.pdf": {
+      "bytes": 71110,
+      "sha256": "9631097a764d26599341fc37d203118ecefa6da476d07c4f0667c6e6e80e19f5"
+    },
+    "benchmark/parts/09_Втулка_бронзовая_КП409/partspec.json": {
+      "bytes": 1355,
+      "sha256": "ab513bbe0970d967bf9ce315d40fcd39181ce78a7366d2e68185911d7be04cdc"
+    },
+    "benchmark/parts/10_Шкив_гладкий_КП410/10_Шкив_гладкий_КП410.pdf": {
+      "bytes": 78146,
+      "sha256": "65fb6ea6f71f0984dd800f266fa5acab7210d0d30af58bfd5470eb8988f2ba37"
+    },
+    "benchmark/parts/10_Шкив_гладкий_КП410/partspec.json": {
+      "bytes": 1749,
+      "sha256": "2f8ab4e13ead3731801b93701eabbb625b39cc1702b145329860d72628eeff47"
+    },
+    "benchmark/parts/11_Палец_ступенчатый_КП411/11_Палец_ступенчатый_КП411.pdf": {
+      "bytes": 65199,
+      "sha256": "35ce63724c370508236bc4fc353c30a1a2f87dd4f586b908cb72c3f66ea3a050"
+    },
+    "benchmark/parts/11_Палец_ступенчатый_КП411/partspec.json": {
+      "bytes": 1419,
+      "sha256": "a9f385c8a76b8a48e52d3b70c1b96e50669bf9a1d171cb416bd2c29c6aed9f3c"
+    },
+    "benchmark/parts/12_Гайка_круглая_КП412/12_Гайка_круглая_КП412.pdf": {
+      "bytes": 57912,
+      "sha256": "09568553a2814f7fb82fc16e0cb8268b1c69b9fefd19f9969c8efa8d0f425d7d"
+    },
+    "benchmark/parts/12_Гайка_круглая_КП412/partspec.json": {
+      "bytes": 1126,
+      "sha256": "df1fa23c93f2767a67d0b1b2e4486b59b1a3207096f524b640923047a18f2cad"
+    },
+    "benchmark/parts/13_Кольцо_упорное_КП413/13_Кольцо_упорное_КП413.pdf": {
+      "bytes": 62220,
+      "sha256": "6f93eeea157facb8bf69783f48be90ddacff686594b98fbc270a8a1529cefa06"
+    },
+    "benchmark/parts/13_Кольцо_упорное_КП413/partspec.json": {
+      "bytes": 1072,
+      "sha256": "c8bfe257bc40f88cad400747fb3cabe0f6028dc5897589e97633783605634177"
+    },
+    "benchmark/parts/14_Ось_с_лысками_КП414/14_Ось_с_лысками_КП414.pdf": {
+      "bytes": 67182,
+      "sha256": "ca0eb3e9496f021e61becd66df4cff4bf93fbb14c49825bf43247182e446c621"
+    },
+    "benchmark/parts/14_Ось_с_лысками_КП414/partspec.json": {
+      "bytes": 1725,
+      "sha256": "bf55748e5f0dba0b1739a7d82986476e22da0270fe7f1e3380a46370d1de936f"
+    },
+    "benchmark/parts/15_Болт_специальный_КП415/15_Болт_специальный_КП415.pdf": {
+      "bytes": 72954,
+      "sha256": "9992840bcf29251a2fc4e7f2fbfa772b937ff39e4bc6514be8220ca806956282"
+    },
+    "benchmark/parts/15_Болт_специальный_КП415/partspec.json": {
+      "bytes": 1450,
+      "sha256": "51d72f2a933a2c58c03d35cd905bf613edfede2beca055ae83e2af84a0a25974"
+    },
+    "benchmark/results/deterministic_verification.json": {
+      "bytes": 4474,
+      "sha256": "499469bc839c90f14c86739cbaec221febc140f1585f925b0486ade13e92393e"
+    },
+    "benchmark/results/triple_reader.json": {
+      "bytes": 33005,
+      "sha256": "99cf2a414662738c47293a182e4b88f363f7f51861b540c19e566ee64d93ac7d"
+    },
+    "benchmark/results/vlm_benchmark_api.json": {
+      "bytes": 16128,
+      "sha256": "cd23c00a1839d04e866dd153d0f0cc22b4707a4114ac89986c315899a2a19623"
+    },
+    "benchmark/results/vlm_benchmark_local.json": {
+      "bytes": 7426,
+      "sha256": "52769f501ae1ab9816ef5f40687628131ce429b9584281fc055d7e333ced7105"
+    }
+  }
+}

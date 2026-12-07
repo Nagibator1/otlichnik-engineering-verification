@@ -78,22 +78,32 @@ def _img_b64(path: Path) -> str:
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def _parse_json_loose(text: str) -> dict:
+def parse_json_with_status(text: str) -> tuple[dict, bool]:
+    """Парсит JSON из ответа VLM и явно возвращает `(data, ok)`.
+    P0-09: отличает валидный пустой JSON `{}` (`ok=True`) от невалидного текста/обрыва (`ok=False`).
+    """
     t = str(text or "").strip()
     m = re.search(r"\{.*\}", t, re.S)
     if not m:
-        return {}
+        return {}, False
     raw = m.group(0)
     try:
-        return json.loads(raw)
+        obj = json.loads(raw)
+        return (obj, True) if isinstance(obj, dict) else ({}, False)
     except Exception:
         # Чиним частые запятые в числах вроде 1,6 внутри JSON
         fixed = re.sub(r":\s*(\d+),(\d+)", r": \1.\2", raw)
         fixed = re.sub(r",\s*([}\]])", r"\1", fixed)
         try:
-            return json.loads(fixed)
+            obj = json.loads(fixed)
+            return (obj, True) if isinstance(obj, dict) else ({}, False)
         except Exception:
-            return {}
+            return {}, False
+
+
+def _parse_json_loose(text: str) -> dict:
+    data, _ = parse_json_with_status(text)
+    return data
 
 
 def vlm_json_to_features(data: dict) -> list[dm.CadFeature]:

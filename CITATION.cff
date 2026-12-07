@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark dataset, please cite it as below."
+title: "Otlichnik: Verifiable Multi-Agent CAD & SEC-2 Engineering AI Showcase"
+type: software
+authors:
+  - name: "Otlichnik Research Team"
+    affiliation: "Nizhny Novgorod State Technical University n.a. R.E. Alekseev (NNSTU)"
+version: "0.2.0"
+date-released: "2026-12-07"
+license: MIT
+keywords:
+  - CAD verification
+  - GOST ESKD
+  - multimodal LLM
+  - Moonshot Kimi
+  - SEC-2 AI security
+  - Hungarian algorithm
