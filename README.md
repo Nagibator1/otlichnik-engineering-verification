@@ -77,5 +77,8 @@ python -B -O -X utf8 src/replay_benchmark.py
 
 See `docs/LIMITATIONS.md` for explicit scope boundaries (this repository is a research prototype, not a certified industrial engineering verifier) and `docs/PREREG_MANIFEST.json` for SHA-256 dataset checksums.
 
+### Benchmark Drawing Quality
+The published engineering drawings are preliminary, synthetic, author-generated research artifacts. They may contain residual drafting, layout, dimensional annotation, and GOST/ESKD compliance defects. They are not certified manufacturing-ready drawings. The current benchmark evaluates a defined subset of engineering feature extraction and PDF-to-PartSpec consistency rather than complete drawing correctness. Independent expert validation, correction of reference annotations, and expansion of the benchmark corpus are planned deliverables of the proposed research.
+
 ## License
 MIT License — see `LICENSE`. All benchmark drawings and specifications published in this repository are anonymized, author-generated synthetic GOST/ESKD artifacts.

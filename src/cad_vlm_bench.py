@@ -295,39 +295,87 @@ _OR_PRICES = {
 
 
 def call_openrouter_vlm(model: str, img_path: Path, max_usd: float = 0.08) -> tuple[str, float, float]:
-    """Вызов облачной VLM через OpenRouter (providers.LLM, ключ берётся штатно из keystore)."""
-    import keystore
-    import providers
+    """Вызов облачной VLM через OpenRouter/Moonshot.
 
-    cfg = keystore.load_config(APP / "config.json")
-    prov = (cfg.get("providers") or {}).get("OpenRouter")
-    if not prov or not prov.get("api_key"):
-        raise RuntimeError("OpenRouter не настроен")
+    Внутри «Отличника» использует `providers.LLM` + `keystore`, а в автономной публичной
+    витрине автоматически переключается на стандартный HTTP-клиент (`OPENROUTER_API_KEY`
+    или `MOONSHOT_API_KEY` из переменных окружения).
+    """
+    import os
+
     p_in, p_out = _OR_PRICES.get(model, (1.00, 3.00))
     t0 = time.perf_counter()
-    llm = providers.LLM(
-        {
-            "model": model,
-            "provider": "OpenRouter",
-            "vision": True,
-            "price_in": p_in,
-            "price_out": p_out,
-            "max_tokens": 4000,
-            "reasoning_effort": "low",
-            "reasoning_max_tokens": 800,
-        },
-        prov,
+    try:
+        import keystore
+        import providers
+        use_internal = True
+    except ImportError:
+        use_internal = False
+
+    if use_internal:
+        cfg = keystore.load_config(APP / "config.json")
+        prov = (cfg.get("providers") or {}).get("OpenRouter")
+        if not prov or not prov.get("api_key"):
+            raise RuntimeError("OpenRouter не настроен")
+        llm = providers.LLM(
+            {
+                "model": model,
+                "provider": "OpenRouter",
+                "vision": True,
+                "price_in": p_in,
+                "price_out": p_out,
+                "max_tokens": 4000,
+                "reasoning_effort": "low",
+                "reasoning_max_tokens": 800,
+            },
+            prov,
+        )
+        llm.budget = providers.Budget(max_usd)
+        msg = [{
+            "role": "user",
+            "content": [
+                {"type": "text", "text": BENCH_PROMPT},
+                {"type": "image", "media_type": "image/png", "data": _img_b64(img_path)},
+            ],
+        }]
+        txt = str(llm.complete("", msg, max_tokens=4000, allow_expensive=False) or "").strip()
+        cost = float(getattr(llm.budget, "spent", 0.0) or 0.0)
+        return txt, round(time.perf_counter() - t0, 2), round(cost, 5)
+
+    # Автономный OpenAI-совместимый клиент (stdlib urllib, без внутренних зависимостей)
+    api_key = os.environ.get("OPENROUTER_API_KEY") or os.environ.get("MOONSHOT_API_KEY")
+    if not api_key:
+        raise RuntimeError("Set OPENROUTER_API_KEY or MOONSHOT_API_KEY to run live cloud VLM calls")
+    base_url = (
+        "https://openrouter.ai/api/v1/chat/completions"
+        if os.environ.get("OPENROUTER_API_KEY")
+        else "https://api.moonshot.ai/v1/chat/completions"
     )
-    llm.budget = providers.Budget(max_usd)
-    msg = [{
-        "role": "user",
-        "content": [
-            {"type": "text", "text": BENCH_PROMPT},
-            {"type": "image", "media_type": "image/png", "data": _img_b64(img_path)},
-        ],
-    }]
-    txt = str(llm.complete("", msg, max_tokens=4000, allow_expensive=False) or "").strip()
-    cost = float(getattr(llm.budget, "spent", 0.0) or 0.0)
+    payload = {
+        "model": model,
+        "temperature": 0.0,
+        "max_tokens": 4000,
+        "messages": [{
+            "role": "user",
+            "content": [
+                {"type": "text", "text": BENCH_PROMPT},
+                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{_img_b64(img_path)}"}},
+            ],
+        }],
+    }
+    req = urllib.request.Request(
+        base_url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    txt = str(((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+    usage = data.get("usage") or {}
+    in_tok = int(usage.get("prompt_tokens") or 0)
+    out_tok = int(usage.get("completion_tokens") or 0)
+    cost = (in_tok * p_in + out_tok * p_out) / 1_000_000.0
     return txt, round(time.perf_counter() - t0, 2), round(cost, 5)
 
 
@@ -357,7 +405,9 @@ def run_benchmark(models: list[str], parts_dir: Path, prefixes: list[str]) -> di
                     raw, sec, cost = call_openrouter_vlm(mspec.split(":", 1)[1], png)
                 else:
                     raise ValueError(f"Unknown prefix in {mspec}")
-                parsed = _parse_json_loose(raw)
+                parsed, parse_ok = parse_json_with_status(raw)
+                if not parse_ok:
+                    raise ValueError("parse_error: malformed or non-JSON VLM output")
                 feats = vlm_json_to_features(parsed)
                 sc = score_features_vs_spec(feats, spec)
                 preds_cache[mspec][pname] = feats

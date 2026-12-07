@@ -22,6 +22,7 @@ jobs:
           python -O tests/test_cad_vlm_bench.py
           python -O tests/test_cad_triple_reader.py
           python -O tests/test_regressions.py
+          python -O tests/test_all_modules_smoke.py
       - name: Reproduce 15/15 deterministic PDF <-> PartSpec verification
         run: python -B -O -X utf8 src/cad_drawmind_verify.py benchmark/parts
       - name: Offline replay of Triple-Reader macro-F1 (0.936 / 0.875)

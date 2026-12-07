@@ -11,6 +11,7 @@ from pathlib import Path, PureWindowsPath
 import re
 import stat
 import sys
+import tempfile
 
 
 DOMAINS = ("ui_mobile", "website", "venture_card", "cad_drawing", "document", "code")
@@ -106,7 +107,20 @@ def record_critic_lesson(domain: str, lesson: str, *, source: str = "owner", sto
         return {"added": False, "domain": domain, "total": len(bucket)}
     bucket.append({"lesson": text, "source": str(source)[:40]})
     data[domain] = bucket[-30:]
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary = None
+    try:
+        # WAVE-27C: закрываем полный JSON на том же томе перед заменой на Windows.
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         suffix=".tmp", delete=False) as output:
+            temporary = Path(output.name)
+            output.write(json.dumps(data, ensure_ascii=False, indent=2))
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+        raise
     return {"added": True, "domain": domain, "total": len(data[domain])}
 
 
@@ -140,7 +154,10 @@ def build_critic_prompt(domain: str, *, context: str = "", memory_path: str | Pa
 
 
 def _decisions_criteria(domain: str) -> dict[str, str]:
-    from tools.gemini_decisions_judge import PRESETS
+    try:
+        from tools.gemini_decisions_judge import PRESETS
+    except ImportError:
+        from gemini_decisions_judge import PRESETS
 
     if domain not in DOMAINS:
         raise ValueError("Неизвестный домен критика")
@@ -151,24 +168,32 @@ def _decisions_criteria(domain: str) -> dict[str, str]:
 
 def build_decisions_payload(domain: str, content: str) -> dict:
     """WAVE-25B: собрать локальный запрос по одному домену для Gemini Decisions."""
-    from tools.gemini_decisions_judge import build_request
+    try:
+        from tools.gemini_decisions_judge import build_request
+    except ImportError:
+        from gemini_decisions_judge import build_request
 
     return build_request("rubric", content, criteria=_decisions_criteria(domain))
 
 
 def parse_decisions_verdict(raw_response: dict | str | bytes, domain: str) -> dict:
     """WAVE-25B: получить вердикт критика из сырого ответа транспорта Gemini Decisions."""
-    from tools.gemini_decisions_judge import parse_response
+    try:
+        from tools.gemini_decisions_judge import parse_response
+    except ImportError:
+        from gemini_decisions_judge import parse_response
 
     criteria = _decisions_criteria(domain)
     result = parse_response({"mode": "rubric", "criteria": criteria}, raw_response)
     score = result["criteria"][domain]["probabilities"]["yes"] * 100
+    tie = result["criteria"][domain]["verdict"] is None  # W28C п. 1: ничья не является находкой.
     passed = score >= _PASS_SCORE
     return {
         "verdict": "PASS" if passed else "REWORK",
-        "flaws": [] if passed else [f"Критерий не подтверждён: {criteria[domain]}"],
+        "flaws": [] if passed or tie else [f"Критерий не подтверждён: {criteria[domain]}"],
         "score": score,
         "critic_family": _DECISIONS_FAMILY,
+        "tie": tie,
     }
 
 
@@ -351,7 +376,7 @@ def merge_dual_verdicts(verdicts: list[dict]) -> dict:
             parsed.append(parse_critic_verdict(item))
         elif isinstance(item, dict):
             # WAVE-25B: приводим вердикт Decisions к полям, которые проверяет общий парсер.
-            if (item.keys() == {"verdict", "flaws", "score", "critic_family"}
+            if (item.keys() - {"tie"} == {"verdict", "flaws", "score", "critic_family"}
                     and item["critic_family"] == _DECISIONS_FAMILY):
                 item = {"verdict": item["verdict"], "score": item["score"], "roast": "",
                         "fatal_flaws": item["flaws"], "quick_wins": []}
@@ -406,7 +431,12 @@ def build_cascade_plan(
     plan = build_dual_critic_plan(domain, target_files, out_dir)
     if stage1_verdict is None:
         return {"stage": 1, "run": [plan[0]], "deferred": plan[1], "reason": "Старт с дешёвого критика #1"}
-    parsed = parse_critic_verdict(stage1_verdict) if isinstance(stage1_verdict, str) else stage1_verdict
+    # W28C п. 2: dict проходит ту же проверку, что и JSON; служебным воротам не доверяем.
+    if isinstance(stage1_verdict, dict):
+        clean = {k: v for k, v in stage1_verdict.items() if k != "gate_passed"}
+        parsed = parse_critic_verdict(json.dumps(clean, ensure_ascii=False, allow_nan=False))
+    else:
+        parsed = parse_critic_verdict(stage1_verdict)
     if parsed.get("verdict") == "REJECT" or parsed.get("fatal_flaws"):
         return {"stage": 1, "run": [], "short_circuit": True, "reason": "Критик #1 уже выявил блокирующие дефекты — экономим вызов #2"}
     return {"stage": 2, "run": [plan[1]], "short_circuit": False, "reason": "Критик #1 не дал REJECT — запускаем независимого критика #2 (AND-ворота)"}

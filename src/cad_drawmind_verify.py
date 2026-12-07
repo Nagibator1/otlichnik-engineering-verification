@@ -612,6 +612,10 @@ def main(argv: list[str] | None = None) -> int:
             part = [f"{p['spec']['raw']}!={p['pdf']['raw']}" for p in r["partial"]]
             print(f"{name}: ok={r['ok']} matched={r['matched']}/{r['expected']} recall={r['recall']:.2f} miss={miss} partial={part}")
         print(f"ИТОГ: {ok_n}/{len(results)} без расхождений PDF ↔ 3D")
+    if not results:
+        if not args.json:
+            print("ОШИБКА: не найдено ни одного чертежа для проверки")
+        return 1
     return 0 if all(r["ok"] for r in results) else 1
 
 
