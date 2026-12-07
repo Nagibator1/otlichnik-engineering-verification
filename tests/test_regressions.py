@@ -136,6 +136,18 @@ def test_p0_11_unconfirmed_fit_not_promoted_to_quorum() -> None:
           f"P0-11 FAIL: unconfirmed fit H7 must NOT be promoted to quorum: {res['confirmed']}")
 
 
+def test_p0_12_error_status_model_excluded_from_voting() -> None:
+    preds = {
+        "qwen4": [dm.CadFeature("bore", 38.0, extra="", raw="⌀38")],
+        "kimi": [dm.CadFeature("bore", 38.0, extra="", raw="⌀38")],
+        "mechvl": [],
+    }
+    statuses = {"qwen4": "success", "kimi": "error", "mechvl": "empty"}
+    res = tr.merge_trio_votes(preds, min_quorum=2, model_statuses=statuses)
+    check(len(res["confirmed"]) == 0,
+          f"P0-12 FAIL: model with status='error' must NOT contribute votes: {res}")
+
+
 def main() -> int:
     test_p0_01_case_sensitive_fits()
     test_p0_02_quorum_never_drops_to_one()
@@ -148,7 +160,8 @@ def main() -> int:
     test_p0_09_malformed_vlm_json_not_counted_as_success()
     test_p0_10_cluster_threshold_blocks_chamfer_merge()
     test_p0_11_unconfirmed_fit_not_promoted_to_quorum()
-    print("ALL OK (11/11 P0 regressions)")
+    test_p0_12_error_status_model_excluded_from_voting()
+    print("ALL OK (12/12 P0 regressions)")
     return 0
 
 

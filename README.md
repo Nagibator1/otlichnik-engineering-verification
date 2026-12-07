@@ -22,7 +22,8 @@ tests/
   test_cad_drawmind_verify.py  # Hungarian matching, GOST glyph normalization, mutation tests (-O)
   test_cad_vlm_bench.py        # Loose JSON parser, scoring, Dual-Reader union tests (-O)
   test_cad_triple_reader.py    # 3-model quorum hallucination filtering & graceful degradation (-O)
-  test_regressions.py          # 9 P0 algorithmic regression tests (fits, quorum abstention, chamfers, parse_error, phantoms)
+  test_regressions.py          # 12 P0 algorithmic regression tests (fits, quorum abstention, chamfers, parse_error, error-status exclusion)
+  test_all_modules_smoke.py    # Standalone import check for all 8/8 src/*.py modules + empty-corpus CLI + Red Team smoke tests
 docs/
   PREREG_PROTOCOL.md        # Pre-registered H1/H2 hypotheses, 12-config ablation, dev/holdout split, cluster-bootstrap protocol
   PREREG_MANIFEST.json      # SHA-256 integrity manifest for all benchmark PDFs, PartSpecs, PNGs, and result JSONs
@@ -40,7 +41,7 @@ examples/
 
 ### 2. Deterministic PDF-to-PartSpec Callout Consistency Verification (`src/cad_drawmind_verify.py`)
 - Pure-Python Kuhn–Munkres (Hungarian) algorithm matching 2D vector PDF callouts (hole arrays, bores, fits, threads, chamfers, fillets, keyways, GOST 2.403 gear tables) against 3D `partspec.json`.
-- Verified on **15 benchmark GOST/ESKD parts**: **15/15 matched, 61/61 features, recall = 1.00, 0.9 s, 0 LLM tokens** (plus 11 P0 regression tests).
+- Verified on **15 benchmark GOST/ESKD parts**: **15/15 matched, 61/61 features, recall = 1.00, 0.9 s, 0 LLM tokens** (plus 12 P0 regression tests).
 - *Scope boundary:* current module verifies normative `PDF <-> PartSpec JSON` callout consistency; independent 3D geometry verification of exported `STEP/B-Rep` (`OpenCascade / OCP`) is a planned Month 1–2 deliverable.
 
 ### 3. Six-VLM GOST/ESKD Pre-Pilot (`src/cad_vlm_bench.py`, `src/cad_triple_reader.py`)
@@ -62,11 +63,12 @@ Requires Python 3.11+ and `pymupdf` (`requirements.txt`):
 ```bash
 pip install -r requirements.txt
 
-# 1. Run all 18 standalone unit, mutation & P0 regression tests (-O)
+# 1. Run all 22 standalone unit, mutation, smoke & P0 regression tests (-O, 8/8 module imports)
 python -B -O tests/test_cad_drawmind_verify.py
 python -B -O tests/test_cad_vlm_bench.py
 python -B -O tests/test_cad_triple_reader.py
 python -B -O tests/test_regressions.py
+python -B -O tests/test_all_modules_smoke.py
 
 # 2. Reproduce 15/15 deterministic PDF <-> PartSpec verification (61/61 features, 0 LLM tokens)
 python -B -O -X utf8 src/cad_drawmind_verify.py benchmark/parts

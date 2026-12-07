@@ -65,6 +65,9 @@ def merge_trio_votes(
 
     clusters: list[dict] = []
     for m_name, feats in model_preds.items():
+        # P0-12: модели со статусом error/timeout/parse_error НИКОГДА не участвуют в голосовании!
+        if model_statuses is not None and model_statuses.get(m_name) not in ("success", "empty"):
+            continue
         used_clusters: set[int] = set()
         for feat in feats:
             best_idx = -1
