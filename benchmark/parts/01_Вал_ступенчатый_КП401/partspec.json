@@ -1,0 +1,116 @@
+{
+  "part": {
+    "name": "Вал ступенчатый",
+    "designation": "КП.401.001",
+    "material": "Сталь 40Х ГОСТ 4543-2016",
+    "density": 7.85,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "Улучшение 241…285 HB",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "shaft",
+      "name": "shaft",
+      "mode": "add",
+      "axis": "X",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steps": [
+        {
+          "d": 20.0,
+          "len": 24.0,
+          "chamfer": 1.6,
+          "fit": "",
+          "ra": "",
+          "thread": "M20x1.5",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        },
+        {
+          "d": 28.0,
+          "len": 40.0,
+          "chamfer": 1.6,
+          "fit": "k6",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": [],
+          "role": "hub"
+        },
+        {
+          "d": 36.0,
+          "len": 28.0,
+          "chamfer": 0.0,
+          "fit": "k6",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 1.6,
+          "gear": null,
+          "datum": "",
+          "gdt": [],
+          "role": "bearing"
+        },
+        {
+          "d": 46.0,
+          "len": 16.0,
+          "chamfer": 1.6,
+          "fit": "",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        },
+        {
+          "d": 36.0,
+          "len": 30.0,
+          "chamfer": 0.0,
+          "fit": "k6",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 1.6,
+          "gear": null,
+          "datum": "",
+          "gdt": [],
+          "role": "bearing"
+        }
+      ],
+      "bore": []
+    },
+    {
+      "op": "slot",
+      "name": "slot",
+      "mode": "cut",
+      "plane": "XZ",
+      "from": -14.0,
+      "depth": 4.0,
+      "dir": 1,
+      "p1": [
+        30.0,
+        0.0
+      ],
+      "p2": [
+        58.0,
+        0.0
+      ],
+      "w": 8.0
+    }
+  ]
+}

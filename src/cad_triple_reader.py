@@ -46,18 +46,22 @@ DEFAULT_TRIO_MODELS = (
 )
 
 
-def merge_trio_votes(model_preds: dict[str, list[dm.CadFeature]], min_quorum: int = 2) -> dict:
+def merge_trio_votes(
+    model_preds: dict[str, list[dm.CadFeature]],
+    min_quorum: int = 2,
+    model_statuses: dict[str, str] | None = None,
+) -> dict:
     """Кластеризация и кворумное голосование по результатам N (обычно 3) независимых VLM.
 
-    Каждый конструктивный элемент сопоставляется между моделями через венгерскую матрицу стоимости
-    (`dm._pair_cost < 0.35` = совпадение). Возвращает:
-      - `confirmed`: элементы, поддержанные >= min_quorum моделями (или >=1, если живых моделей < 2);
-      - `union`: все уникальные элементы (дедуплицированные);
-      - `disputes`: элементы с 1 голосом (для точечной перепроверки);
-      - `clusters`: подробные кластеры с голосами моделей.
+    P0-02: Кворум НИКОГДА не снижается автоматически до 1 голоса.
+    Если успешных моделей меньше `min_quorum`, возвращается `abstention=True`, `confirmed=[]`.
     """
-    active_models = [m for m, fl in model_preds.items() if fl]
-    eff_quorum = min(min_quorum, max(1, len(active_models)))
+    if model_statuses is not None:
+        successful_models = [m for m, st in model_statuses.items() if st in ("success", "empty")]
+    else:
+        successful_models = [m for m, fl in model_preds.items() if fl]
+    quorum_met = len(successful_models) >= min_quorum
+    abstention = not quorum_met
 
     clusters: list[dict] = []
     for m_name, feats in model_preds.items():
@@ -75,7 +79,6 @@ def merge_trio_votes(model_preds: dict[str, list[dm.CadFeature]], min_quorum: in
             if best_idx >= 0:
                 cl = clusters[best_idx]
                 cl["votes"].add(m_name)
-                # Предпочитаем представителя с более полным полем допуска/шага (extra)
                 if feat.extra and not cl["rep"].extra:
                     cl["rep"] = feat
                 used_clusters.add(best_idx)
@@ -89,7 +92,7 @@ def merge_trio_votes(model_preds: dict[str, list[dm.CadFeature]], min_quorum: in
         feat = cl["rep"]
         votes = sorted(cl["votes"])
         union.append(feat)
-        if len(votes) >= eff_quorum:
+        if quorum_met and len(votes) >= min_quorum:
             confirmed.append(feat)
         else:
             disputes.append({"feature": feat.raw, "kind": feat.kind, "votes": votes})
@@ -98,8 +101,10 @@ def merge_trio_votes(model_preds: dict[str, list[dm.CadFeature]], min_quorum: in
         "confirmed": confirmed,
         "union": union,
         "disputes": disputes,
-        "active_models": len(active_models),
-        "quorum": eff_quorum,
+        "active_models": len(successful_models),
+        "quorum": min_quorum,
+        "quorum_met": quorum_met,
+        "abstention": abstention,
         "clusters": [
             {"feature": cl["rep"].raw, "kind": cl["rep"].kind, "votes": sorted(cl["votes"])}
             for cl in clusters
@@ -135,13 +140,22 @@ def read_drawing_trio(
     per_model: dict[str, dict] = {}
     total_cost = 0.0
 
+    model_statuses: dict[str, str] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(models)) as ex:
         futs = [ex.submit(_call_one, m, img_path) for m in models]
         for fut in concurrent.futures.as_completed(futs):
             mspec, feats, sec, cost, err = fut.result()
             model_preds[mspec] = feats
             total_cost += cost
+            if err:
+                st = "timeout" if "timed out" in err.lower() or "timeout" in err.lower() else "error"
+            elif not feats:
+                st = "empty"
+            else:
+                st = "success"
+            model_statuses[mspec] = st
             per_model[mspec] = {
+                "status": st,
                 "count": len(feats),
                 "sec": sec,
                 "cost_usd": cost,
@@ -151,7 +165,8 @@ def read_drawing_trio(
 
     # Сохраняем канонический порядок моделей для детерминированного голосования
     ordered_preds = {m: model_preds.get(m, []) for m in models}
-    merged = merge_trio_votes(ordered_preds, min_quorum=2)
+    ordered_statuses = {m: model_statuses.get(m, "error") for m in models}
+    merged = merge_trio_votes(ordered_preds, min_quorum=2, model_statuses=ordered_statuses)
     wall_sec = round(time.perf_counter() - t0, 2)
 
     out: dict = {
@@ -160,6 +175,8 @@ def read_drawing_trio(
         "total_cost_usd": round(total_cost, 5),
         "active_models": merged["active_models"],
         "quorum": merged["quorum"],
+        "quorum_met": merged["quorum_met"],
+        "abstention": merged["abstention"],
         "per_model": per_model,
         "confirmed": [asdict(f) for f in merged["confirmed"]],
         "union": [asdict(f) for f in merged["union"]],

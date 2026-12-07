@@ -164,7 +164,14 @@ def score_features_vs_spec(pred_feats: list[dm.CadFeature], spec: dict) -> dict:
     spec_feats = dm.extract_spec_features(spec)
     n_s, n_p = len(spec_feats), len(pred_feats)
     if n_s == 0:
-        return {"expected": 0, "predicted": n_p, "matched": 0, "partial": 0, "recall": 1.0, "precision": 1.0, "f1": 1.0, "miss": [], "extra": []}
+        # P0-03: на пустом эталоне выдуманные элементы (галлюцинации) ОБЯЗАНЫ давать Precision=0, F1=0, а не 1.0!
+        if n_p > 0:
+            return {
+                "expected": 0, "predicted": n_p, "matched": 0, "partial": 0,
+                "recall": 1.0, "precision": 0.0, "f1": 0.0,
+                "miss": [], "partial_list": [], "extra": [p.raw for p in pred_feats],
+            }
+        return {"expected": 0, "predicted": 0, "matched": 0, "partial": 0, "recall": 1.0, "precision": 1.0, "f1": 1.0, "miss": [], "partial_list": [], "extra": []}
 
     UNMATCHED = 0.99
     cost_mat = [
@@ -388,7 +395,7 @@ def run_benchmark(models: list[str], parts_dir: Path, prefixes: list[str]) -> di
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="WAVE-65: Бенчмарк VLM на ГОСТ/ЕСКД чертежах")
     ap.add_argument("--models", required=True, help="Список моделей через запятую (ollama:..., or:...)")
-    ap.add_argument("--dir", default=r"D:\Study\Учёба\Готово\Эталон_15_деталей_0612", help="Папка эталонных деталей")
+    ap.add_argument("--dir", default="benchmark/parts", help="Папка эталонных деталей")
     ap.add_argument("--parts", default="01,02,03,04,05,08", help="Префиксы деталей через запятую")
     ap.add_argument("--out", help="Сохранить JSON-отчёт")
     args = ap.parse_args(argv)

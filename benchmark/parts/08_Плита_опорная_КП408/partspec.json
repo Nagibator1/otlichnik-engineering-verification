@@ -1,0 +1,84 @@
+{
+  "part": {
+    "name": "Плита опорная",
+    "designation": "КП.408.001",
+    "material": "Сталь 35 ГОСТ 1050-2013",
+    "density": 7.85,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "box",
+      "name": "box",
+      "mode": "add",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        150.0,
+        94.0,
+        20.0
+      ],
+      "fillet": 12.0,
+      "faces": {},
+      "draft": 0.0
+    },
+    {
+      "op": "hole",
+      "name": "hole",
+      "mode": "cut",
+      "axis": "Z",
+      "at": [
+        75.0,
+        47.0,
+        20.0
+      ],
+      "d": 40.0,
+      "depth": null,
+      "dir": -1,
+      "chamfer": 0,
+      "chamfer_angle": 45.0,
+      "chamfer_both": true,
+      "pattern": null,
+      "fit": "H7",
+      "ra": "",
+      "datum": "",
+      "gdt": []
+    },
+    {
+      "op": "hole",
+      "name": "hole",
+      "mode": "cut",
+      "axis": "Z",
+      "at": [
+        16.0,
+        15.0,
+        20.0
+      ],
+      "d": 11.0,
+      "depth": null,
+      "dir": -1,
+      "chamfer": 0,
+      "chamfer_angle": 45.0,
+      "chamfer_both": true,
+      "pattern": {
+        "type": "grid",
+        "nx": 2,
+        "ny": 2,
+        "dx": 118,
+        "dy": 64
+      },
+      "fit": "",
+      "ra": "",
+      "datum": "",
+      "gdt": []
+    }
+  ]
+}

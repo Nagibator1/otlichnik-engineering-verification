@@ -1,0 +1,26 @@
+name: Deterministic Verification & Regression Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run standalone unit & P0 regression tests (-O)
+        run: |
+          python -O tests/test_cad_drawmind_verify.py
+          python -O tests/test_cad_vlm_bench.py
+          python -O tests/test_cad_triple_reader.py
+          python -O tests/test_regressions.py
+      - name: Reproduce 15/15 deterministic PDF <-> PartSpec verification
+        run: python -X utf8 src/cad_drawmind_verify.py benchmark/parts

@@ -1,0 +1,95 @@
+{
+  "part": {
+    "name": "Ось с лысками",
+    "designation": "КП.414.001",
+    "material": "Сталь 45 ГОСТ 1050-2013",
+    "density": 7.85,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "shaft",
+      "name": "shaft",
+      "mode": "add",
+      "axis": "X",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steps": [
+        {
+          "d": 32.0,
+          "len": 20.0,
+          "chamfer": 1.6,
+          "fit": "",
+          "ra": "",
+          "thread": "",
+          "flats": 24.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": [],
+          "role": "free"
+        },
+        {
+          "d": 32.0,
+          "len": 64.0,
+          "chamfer": 1.6,
+          "fit": "h7",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        }
+      ],
+      "bore": []
+    },
+    {
+      "op": "box",
+      "name": "лыска shaft",
+      "mode": "cut",
+      "at": [
+        0.0,
+        -16.0,
+        12.0
+      ],
+      "size": [
+        20.0,
+        32.0,
+        4.0
+      ],
+      "flat_of": [
+        "shaft",
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "name": "лыска shaft",
+      "mode": "cut",
+      "at": [
+        0.0,
+        -16.0,
+        -16.0
+      ],
+      "size": [
+        20.0,
+        32.0,
+        4.0
+      ],
+      "flat_of": [
+        "shaft",
+        0
+      ]
+    }
+  ]
+}

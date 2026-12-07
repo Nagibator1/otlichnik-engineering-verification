@@ -1,0 +1,102 @@
+{
+  "part": {
+    "name": "Корпус подшипника",
+    "designation": "КП.403.001",
+    "material": "Сталь 35 ГОСТ 1050-2013",
+    "density": 7.85,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "box",
+      "name": "box",
+      "mode": "add",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        140.0,
+        86.0,
+        18.0
+      ],
+      "fillet": 10.0,
+      "faces": {},
+      "draft": 0.0
+    },
+    {
+      "op": "cyl",
+      "name": "cyl",
+      "mode": "add",
+      "axis": "Z",
+      "at": [
+        70.0,
+        43.0,
+        18.0
+      ],
+      "d": 64.0,
+      "len": 42.0,
+      "fit": "",
+      "ra": "",
+      "datum": "",
+      "gdt": [],
+      "draft": 0.0
+    },
+    {
+      "op": "hole",
+      "name": "hole",
+      "mode": "cut",
+      "axis": "Z",
+      "at": [
+        70.0,
+        43.0,
+        60.0
+      ],
+      "d": 38.0,
+      "depth": null,
+      "dir": -1,
+      "chamfer": 0,
+      "chamfer_angle": 45.0,
+      "chamfer_both": true,
+      "pattern": null,
+      "fit": "H7",
+      "ra": "",
+      "datum": "",
+      "gdt": []
+    },
+    {
+      "op": "hole",
+      "name": "hole",
+      "mode": "cut",
+      "axis": "Z",
+      "at": [
+        14.0,
+        14.0,
+        18.0
+      ],
+      "d": 11.0,
+      "depth": null,
+      "dir": -1,
+      "chamfer": 0,
+      "chamfer_angle": 45.0,
+      "chamfer_both": true,
+      "pattern": {
+        "type": "grid",
+        "nx": 2,
+        "ny": 2,
+        "dx": 112,
+        "dy": 58
+      },
+      "fit": "",
+      "ra": "",
+      "datum": "",
+      "gdt": []
+    }
+  ]
+}

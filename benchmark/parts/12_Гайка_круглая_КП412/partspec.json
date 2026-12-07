@@ -1,0 +1,56 @@
+{
+  "part": {
+    "name": "Гайка круглая",
+    "designation": "КП.412.001",
+    "material": "Сталь 45 ГОСТ 1050-2013",
+    "density": 7.85,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "shaft",
+      "name": "shaft",
+      "mode": "add",
+      "axis": "X",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steps": [
+        {
+          "d": 64.0,
+          "len": 24.0,
+          "chamfer": 2.0,
+          "fit": "",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        }
+      ],
+      "bore": [
+        {
+          "d": 36.0,
+          "len": 24.0,
+          "fit": "",
+          "ra": "",
+          "thread": "M36x2",
+          "d_drill": 34.0,
+          "key": null,
+          "chamfer": 2.0,
+          "chamfer_angle": 45.0,
+          "chamfer_both": true
+        }
+      ]
+    }
+  ]
+}

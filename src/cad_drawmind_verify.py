@@ -475,17 +475,21 @@ def _pair_cost(sf: CadFeature, pc: CadFeature) -> float:
         if sf.count != pc.count:
             cost += 0.45  # диаметр совпал, но число отверстий другое!
     elif sf.kind == "chamfer":
-        # На чертеже часть фасок может объединяться с соседними — проверяем номинал, мягкий штраф за count
+        # P0-05: расхождение числа фасок (напр. 4 фаски vs 1) — частичное совпадение (>= 0.35), а не 100% ОК!
         if sf.count > 1 and pc.count < sf.count:
-            cost += 0.15
+            cost += 0.40
     elif sf.kind in ("bore", "fit_diam", "keyway"):
-        if sf.extra and pc.extra and sf.extra.lower() != pc.extra.lower():
+        # P0-01: в ЕСКД/ISO 286 регистр поля допуска критичен (H7 != h7 — отверстие vs вал)!
+        if sf.extra and pc.extra and sf.extra != pc.extra:
             cost += 0.50  # несовпадение поля допуска (напр. H7 vs h7)!
         elif sf.extra and not pc.extra:
             cost += 0.40  # потерян допуск посадки!
     elif sf.kind == "thread":
+        # P0-04: потеря обязательного шага мелкой резьбы (M12x1.25 vs M12) или несовпадение шага!
         if sf.extra and pc.extra and abs(_num(sf.extra) - _num(pc.extra)) > 0.05:
-            cost += 0.50  # несовпадение шага резьбы!
+            cost += 0.50
+        elif sf.extra and not pc.extra:
+            cost += 0.45  # потерян шаг резьбы!
 
     return round(cost, 3)
 
@@ -521,11 +525,13 @@ def verify_pdf_vs_spec(pdf_path: str | Path, spec: dict) -> dict:
     matched: list[dict] = []
     partial: list[dict] = []
     missing: list[dict] = []
+    matched_pdf_idx: set[int] = set()
 
     for r, c in pairs:
         sf = spec_feats[r]
         if c < n_p and cost_mat[r][c] < UNMATCHED_COST:
             pc = pdf_callouts[c]
+            matched_pdf_idx.add(c)
             rec = {
                 "spec": asdict(sf),
                 "pdf": asdict(pc),
@@ -538,8 +544,17 @@ def verify_pdf_vs_spec(pdf_path: str | Path, spec: dict) -> dict:
         else:
             missing.append(asdict(sf))
 
+    # P0-06: двусторонняя проверка — критические фантомные выноски в PDF (резьба, массив отверстий, шпонка, зубчатый венец),
+    # которых нет в 3D partspec.json, фиксируются в extra_in_pdf и блокируют ok=False!
+    _CRITICAL_EXTRA_KINDS = {"thread", "hole_array", "keyway", "gear_m", "gear_z"}
+    extra_critical = [
+        asdict(pdf_callouts[j])
+        for j in range(n_p)
+        if j not in matched_pdf_idx and pdf_callouts[j].kind in _CRITICAL_EXTRA_KINDS
+    ]
+
     recall = round((len(matched) + 0.5 * len(partial)) / n_s, 4)
-    ok = (len(missing) == 0 and len(partial) == 0)
+    ok = (len(missing) == 0 and len(partial) == 0 and len(extra_critical) == 0)
     return {
         "ok": ok,
         "pdf": str(pdf_path),
@@ -548,6 +563,7 @@ def verify_pdf_vs_spec(pdf_path: str | Path, spec: dict) -> dict:
         "matched": len(matched),
         "partial": partial,
         "missing_in_pdf": missing,
+        "extra_in_pdf": extra_critical,
         "recall": recall,
     }
 

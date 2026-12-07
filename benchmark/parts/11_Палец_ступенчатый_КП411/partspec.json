@@ -1,0 +1,69 @@
+{
+  "part": {
+    "name": "Палец ступенчатый",
+    "designation": "КП.411.001",
+    "material": "Сталь 45 ГОСТ 1050-2013",
+    "density": 7.85,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "shaft",
+      "name": "shaft",
+      "mode": "add",
+      "axis": "X",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steps": [
+        {
+          "d": 32.0,
+          "len": 16.0,
+          "chamfer": 1.6,
+          "fit": "",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        },
+        {
+          "d": 22.0,
+          "len": 48.0,
+          "chamfer": 1.0,
+          "fit": "h6",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        },
+        {
+          "d": 14.0,
+          "len": 24.0,
+          "chamfer": 1.0,
+          "fit": "",
+          "ra": "",
+          "thread": "M14x1.5",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        }
+      ],
+      "bore": []
+    }
+  ]
+}

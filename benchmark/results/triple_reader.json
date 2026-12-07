@@ -1,0 +1,1512 @@
+[
+  {
+    "image": "benchmark/parts/01_Вал_ступенчатый_КП401/01_Вал_ступенчатый_КП401_drawing.png",
+    "wall_sec": 26.2,
+    "total_cost_usd": 0.0092,
+    "active_models": 3,
+    "quorum": 2,
+    "per_model": {
+      "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M": {
+        "count": 2,
+        "sec": 1.78,
+        "cost_usd": 0.0,
+        "error": null,
+        "features": [
+          "M20×1.5",
+          "4 фасок 1.6×45°"
+        ]
+      },
+      "or:moonshotai/kimi-k2.5": {
+        "count": 8,
+        "sec": 2.99,
+        "cost_usd": 0.00251,
+        "error": null,
+        "features": [
+          "⌀28k6",
+          "⌀36k6",
+          "M20×1.5",
+          "4 фасок 1.6×45°",
+          "R1.6",
+          "R1.6",
+          "R4",
+          "8P9"
+        ]
+      },
+      "or:qwen/qwen4-max": {
+        "count": 8,
+        "sec": 21.37,
+        "cost_usd": 0.00669,
+        "error": null,
+        "features": [
+          "⌀28k6",
+          "⌀36k6",
+          "M20×1.5",
+          "4 фасок 1.6×45°",
+          "R4",
+          "R1.6",
+          "R1.6",
+          "6N9"
+        ]
+      }
+    },
+    "confirmed": [
+      {
+        "kind": "fit_diam",
+        "value": 28.0,
+        "count": 1,
+        "extra": "k6",
+        "raw": "⌀28k6",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 36.0,
+        "count": 1,
+        "extra": "k6",
+        "raw": "⌀36k6",
+        "box": null
+      },
+      {
+        "kind": "thread",
+        "value": 20.0,
+        "count": 1,
+        "extra": "1.5",
+        "raw": "M20×1.5",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.6,
+        "count": 4,
+        "extra": "",
+        "raw": "4 фасок 1.6×45°",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 4.0,
+        "count": 1,
+        "extra": "",
+        "raw": "R4",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 1.6,
+        "count": 1,
+        "extra": "",
+        "raw": "R1.6",
+        "box": null
+      }
+    ],
+    "union": [
+      {
+        "kind": "fit_diam",
+        "value": 28.0,
+        "count": 1,
+        "extra": "k6",
+        "raw": "⌀28k6",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 36.0,
+        "count": 1,
+        "extra": "k6",
+        "raw": "⌀36k6",
+        "box": null
+      },
+      {
+        "kind": "thread",
+        "value": 20.0,
+        "count": 1,
+        "extra": "1.5",
+        "raw": "M20×1.5",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.6,
+        "count": 4,
+        "extra": "",
+        "raw": "4 фасок 1.6×45°",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 4.0,
+        "count": 1,
+        "extra": "",
+        "raw": "R4",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 1.6,
+        "count": 1,
+        "extra": "",
+        "raw": "R1.6",
+        "box": null
+      },
+      {
+        "kind": "keyway",
+        "value": 6.0,
+        "count": 1,
+        "extra": "N9",
+        "raw": "6N9",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 1.6,
+        "count": 1,
+        "extra": "",
+        "raw": "R1.6",
+        "box": null
+      },
+      {
+        "kind": "keyway",
+        "value": 8.0,
+        "count": 1,
+        "extra": "P9",
+        "raw": "8P9",
+        "box": null
+      }
+    ],
+    "disputes": [
+      {
+        "feature": "6N9",
+        "kind": "keyway",
+        "votes": [
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "R1.6",
+        "kind": "fillet",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      },
+      {
+        "feature": "8P9",
+        "kind": "keyway",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      }
+    ],
+    "clusters": [
+      {
+        "feature": "⌀28k6",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀36k6",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "M20×1.5",
+        "kind": "thread",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "4 фасок 1.6×45°",
+        "kind": "chamfer",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "R4",
+        "kind": "fillet",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "R1.6",
+        "kind": "fillet",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "6N9",
+        "kind": "keyway",
+        "votes": [
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "R1.6",
+        "kind": "fillet",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      },
+      {
+        "feature": "8P9",
+        "kind": "keyway",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      }
+    ],
+    "score_confirmed": {
+      "expected": 6,
+      "predicted": 6,
+      "matched": 5,
+      "partial": 0,
+      "recall": 0.8333,
+      "precision": 0.8333,
+      "f1": 0.8333,
+      "miss": [
+        "8"
+      ],
+      "partial_list": [],
+      "extra": [
+        "R4"
+      ]
+    },
+    "score_union": {
+      "expected": 6,
+      "predicted": 9,
+      "matched": 6,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 0.6667,
+      "f1": 0.8,
+      "miss": [],
+      "partial_list": [],
+      "extra": [
+        "R4",
+        "6N9",
+        "R1.6"
+      ]
+    }
+  },
+  {
+    "image": "benchmark/parts/02_Колесо_зубчатое_КП402/02_Колесо_зубчатое_КП402_drawing.png",
+    "wall_sec": 10.73,
+    "total_cost_usd": 0.00674,
+    "active_models": 3,
+    "quorum": 2,
+    "per_model": {
+      "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M": {
+        "count": 6,
+        "sec": 2.44,
+        "cost_usd": 0.0,
+        "error": null,
+        "features": [
+          "⌀95h11",
+          "⌀30H7",
+          "5 фасок 1.6×45°",
+          "8Js9",
+          "m=2.5",
+          "z=36"
+        ]
+      },
+      "or:moonshotai/kimi-k2.5": {
+        "count": 7,
+        "sec": 4.11,
+        "cost_usd": 0.00323,
+        "error": null,
+        "features": [
+          "⌀30H7",
+          "⌀95h11",
+          "⌀33.3+0.2",
+          "5 фасок 1.6×45°",
+          "8Js9",
+          "m=2.5",
+          "z=36"
+        ]
+      },
+      "or:qwen/qwen4-max": {
+        "count": 7,
+        "sec": 10.73,
+        "cost_usd": 0.00351,
+        "error": null,
+        "features": [
+          "⌀30H7",
+          "⌀95h11",
+          "⌀54",
+          "5 фасок 1.6×45°",
+          "8Js9",
+          "m=2.5",
+          "z=36"
+        ]
+      }
+    },
+    "confirmed": [
+      {
+        "kind": "bore",
+        "value": 30.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀30H7",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 95.0,
+        "count": 1,
+        "extra": "h11",
+        "raw": "⌀95h11",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.6,
+        "count": 5,
+        "extra": "",
+        "raw": "5 фасок 1.6×45°",
+        "box": null
+      },
+      {
+        "kind": "keyway",
+        "value": 8.0,
+        "count": 1,
+        "extra": "Js9",
+        "raw": "8Js9",
+        "box": null
+      },
+      {
+        "kind": "gear_m",
+        "value": 2.5,
+        "count": 1,
+        "extra": "",
+        "raw": "m=2.5",
+        "box": null
+      },
+      {
+        "kind": "gear_z",
+        "value": 36.0,
+        "count": 1,
+        "extra": "",
+        "raw": "z=36",
+        "box": null
+      }
+    ],
+    "union": [
+      {
+        "kind": "bore",
+        "value": 30.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀30H7",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 95.0,
+        "count": 1,
+        "extra": "h11",
+        "raw": "⌀95h11",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 54.0,
+        "count": 1,
+        "extra": "",
+        "raw": "⌀54",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.6,
+        "count": 5,
+        "extra": "",
+        "raw": "5 фасок 1.6×45°",
+        "box": null
+      },
+      {
+        "kind": "keyway",
+        "value": 8.0,
+        "count": 1,
+        "extra": "Js9",
+        "raw": "8Js9",
+        "box": null
+      },
+      {
+        "kind": "gear_m",
+        "value": 2.5,
+        "count": 1,
+        "extra": "",
+        "raw": "m=2.5",
+        "box": null
+      },
+      {
+        "kind": "gear_z",
+        "value": 36.0,
+        "count": 1,
+        "extra": "",
+        "raw": "z=36",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 33.3,
+        "count": 1,
+        "extra": "+0.2",
+        "raw": "⌀33.3+0.2",
+        "box": null
+      }
+    ],
+    "disputes": [
+      {
+        "feature": "⌀54",
+        "kind": "fit_diam",
+        "votes": [
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀33.3+0.2",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      }
+    ],
+    "clusters": [
+      {
+        "feature": "⌀30H7",
+        "kind": "bore",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀95h11",
+        "kind": "fit_diam",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀54",
+        "kind": "fit_diam",
+        "votes": [
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "5 фасок 1.6×45°",
+        "kind": "chamfer",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "8Js9",
+        "kind": "keyway",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "m=2.5",
+        "kind": "gear_m",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "z=36",
+        "kind": "gear_z",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀33.3+0.2",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      }
+    ],
+    "score_confirmed": {
+      "expected": 6,
+      "predicted": 6,
+      "matched": 6,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "miss": [],
+      "partial_list": [],
+      "extra": []
+    },
+    "score_union": {
+      "expected": 6,
+      "predicted": 8,
+      "matched": 6,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "f1": 0.8571,
+      "miss": [],
+      "partial_list": [],
+      "extra": [
+        "⌀54",
+        "⌀33.3+0.2"
+      ]
+    }
+  },
+  {
+    "image": "benchmark/parts/03_Корпус_подшипника_КП403/03_Корпус_подшипника_КП403_drawing.png",
+    "wall_sec": 8.9,
+    "total_cost_usd": 0.0047,
+    "active_models": 3,
+    "quorum": 2,
+    "per_model": {
+      "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M": {
+        "count": 2,
+        "sec": 1.5,
+        "cost_usd": 0.0,
+        "error": null,
+        "features": [
+          "4 отв. ⌀11",
+          "⌀38H7"
+        ]
+      },
+      "or:qwen/qwen4-max": {
+        "count": 4,
+        "sec": 7.16,
+        "cost_usd": 0.0023,
+        "error": null,
+        "features": [
+          "4 отв. ⌀11",
+          "⌀38H7",
+          "⌀64",
+          "R10"
+        ]
+      },
+      "or:moonshotai/kimi-k2.5": {
+        "count": 3,
+        "sec": 8.9,
+        "cost_usd": 0.0024,
+        "error": null,
+        "features": [
+          "4 отв. ⌀11",
+          "⌀38H7",
+          "R10"
+        ]
+      }
+    },
+    "confirmed": [
+      {
+        "kind": "hole_array",
+        "value": 11.0,
+        "count": 4,
+        "extra": "",
+        "raw": "4 отв. ⌀11",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 38.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀38H7",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 10.0,
+        "count": 1,
+        "extra": "",
+        "raw": "R10",
+        "box": null
+      }
+    ],
+    "union": [
+      {
+        "kind": "hole_array",
+        "value": 11.0,
+        "count": 4,
+        "extra": "",
+        "raw": "4 отв. ⌀11",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 38.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀38H7",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 64.0,
+        "count": 1,
+        "extra": "",
+        "raw": "⌀64",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 10.0,
+        "count": 1,
+        "extra": "",
+        "raw": "R10",
+        "box": null
+      }
+    ],
+    "disputes": [
+      {
+        "feature": "⌀64",
+        "kind": "fit_diam",
+        "votes": [
+          "or:qwen/qwen4-max"
+        ]
+      }
+    ],
+    "clusters": [
+      {
+        "feature": "4 отв. ⌀11",
+        "kind": "hole_array",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀38H7",
+        "kind": "bore",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀64",
+        "kind": "fit_diam",
+        "votes": [
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "R10",
+        "kind": "fillet",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      }
+    ],
+    "score_confirmed": {
+      "expected": 4,
+      "predicted": 3,
+      "matched": 3,
+      "partial": 0,
+      "recall": 0.75,
+      "precision": 1.0,
+      "f1": 0.8571,
+      "miss": [
+        "⌀64"
+      ],
+      "partial_list": [],
+      "extra": []
+    },
+    "score_union": {
+      "expected": 4,
+      "predicted": 4,
+      "matched": 4,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "miss": [],
+      "partial_list": [],
+      "extra": []
+    }
+  },
+  {
+    "image": "benchmark/parts/04_Стакан_подшипника_КП404/04_Стакан_подшипника_КП404_drawing.png",
+    "wall_sec": 10.95,
+    "total_cost_usd": 0.00658,
+    "active_models": 3,
+    "quorum": 2,
+    "per_model": {
+      "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M": {
+        "count": 7,
+        "sec": 3.01,
+        "cost_usd": 0.0,
+        "error": null,
+        "features": [
+          "6 отв. ⌀9",
+          "⌀114H7",
+          "⌀92H7",
+          "⌀72H7",
+          "⌀52H7",
+          "⌀136H7",
+          "5 фасок 1.6×45°"
+        ]
+      },
+      "or:moonshotai/kimi-k2.5": {
+        "count": 9,
+        "sec": 4.74,
+        "cost_usd": 0.00335,
+        "error": null,
+        "features": [
+          "6 отв. ⌀9",
+          "⌀72H7",
+          "⌀52",
+          "⌀92h7",
+          "⌀136",
+          "⌀72H7",
+          "⌀92h7",
+          "⌀114",
+          "5 фасок 1.6×45°"
+        ]
+      },
+      "or:qwen/qwen4-max": {
+        "count": 5,
+        "sec": 10.95,
+        "cost_usd": 0.00323,
+        "error": null,
+        "features": [
+          "6 отв. ⌀9",
+          "⌀72H7",
+          "⌀92h7",
+          "⌀114",
+          "5 фасок 1.6×45°"
+        ]
+      }
+    },
+    "confirmed": [
+      {
+        "kind": "hole_array",
+        "value": 9.0,
+        "count": 6,
+        "extra": "",
+        "raw": "6 отв. ⌀9",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 72.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀72H7",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 92.0,
+        "count": 1,
+        "extra": "h7",
+        "raw": "⌀92h7",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 114.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀114H7",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.6,
+        "count": 5,
+        "extra": "",
+        "raw": "5 фасок 1.6×45°",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 52.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀52H7",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 136.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀136H7",
+        "box": null
+      }
+    ],
+    "union": [
+      {
+        "kind": "hole_array",
+        "value": 9.0,
+        "count": 6,
+        "extra": "",
+        "raw": "6 отв. ⌀9",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 72.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀72H7",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 92.0,
+        "count": 1,
+        "extra": "h7",
+        "raw": "⌀92h7",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 114.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀114H7",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.6,
+        "count": 5,
+        "extra": "",
+        "raw": "5 фасок 1.6×45°",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 52.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀52H7",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 136.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀136H7",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 72.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀72H7",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 92.0,
+        "count": 1,
+        "extra": "h7",
+        "raw": "⌀92h7",
+        "box": null
+      }
+    ],
+    "disputes": [
+      {
+        "feature": "⌀72H7",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      },
+      {
+        "feature": "⌀92h7",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      }
+    ],
+    "clusters": [
+      {
+        "feature": "6 отв. ⌀9",
+        "kind": "hole_array",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀72H7",
+        "kind": "bore",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀92h7",
+        "kind": "fit_diam",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀114H7",
+        "kind": "bore",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "5 фасок 1.6×45°",
+        "kind": "chamfer",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀52H7",
+        "kind": "bore",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5"
+        ]
+      },
+      {
+        "feature": "⌀136H7",
+        "kind": "bore",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5"
+        ]
+      },
+      {
+        "feature": "⌀72H7",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      },
+      {
+        "feature": "⌀92h7",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      }
+    ],
+    "score_confirmed": {
+      "expected": 6,
+      "predicted": 7,
+      "matched": 6,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 0.8571,
+      "f1": 0.9231,
+      "miss": [],
+      "partial_list": [],
+      "extra": [
+        "⌀136H7"
+      ]
+    },
+    "score_union": {
+      "expected": 6,
+      "predicted": 9,
+      "matched": 6,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 0.6667,
+      "f1": 0.8,
+      "miss": [],
+      "partial_list": [],
+      "extra": [
+        "⌀136H7",
+        "⌀72H7",
+        "⌀92h7"
+      ]
+    }
+  },
+  {
+    "image": "benchmark/parts/05_Шпиндель_с_лысками_КП405/05_Шпиндель_с_лысками_КП405_drawing.png",
+    "wall_sec": 6.15,
+    "total_cost_usd": 0.00486,
+    "active_models": 2,
+    "quorum": 2,
+    "per_model": {
+      "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M": {
+        "count": 0,
+        "sec": 1.06,
+        "cost_usd": 0.0,
+        "error": null,
+        "features": []
+      },
+      "or:moonshotai/kimi-k2.5": {
+        "count": 8,
+        "sec": 3.07,
+        "cost_usd": 0.00259,
+        "error": null,
+        "features": [
+          "⌀16H7",
+          "⌀36h6",
+          "⌀28k6",
+          "M18×1.5",
+          "4 фасок 1.6×45°",
+          "1 фасок 1×45°",
+          "R1.6",
+          "R1.6"
+        ]
+      },
+      "or:qwen/qwen4-max": {
+        "count": 8,
+        "sec": 6.15,
+        "cost_usd": 0.00227,
+        "error": null,
+        "features": [
+          "⌀16H7",
+          "⌀36h6",
+          "⌀28k6",
+          "M18×1.5",
+          "4 фасок 1.6×45°",
+          "1 фасок 1×45°",
+          "R1.6",
+          "R1.6"
+        ]
+      }
+    },
+    "confirmed": [
+      {
+        "kind": "bore",
+        "value": 16.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀16H7",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 36.0,
+        "count": 1,
+        "extra": "h6",
+        "raw": "⌀36h6",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 28.0,
+        "count": 1,
+        "extra": "k6",
+        "raw": "⌀28k6",
+        "box": null
+      },
+      {
+        "kind": "thread",
+        "value": 18.0,
+        "count": 1,
+        "extra": "1.5",
+        "raw": "M18×1.5",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.6,
+        "count": 4,
+        "extra": "",
+        "raw": "4 фасок 1.6×45°",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.0,
+        "count": 1,
+        "extra": "",
+        "raw": "1 фасок 1×45°",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 1.6,
+        "count": 1,
+        "extra": "",
+        "raw": "R1.6",
+        "box": null
+      }
+    ],
+    "union": [
+      {
+        "kind": "bore",
+        "value": 16.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀16H7",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 36.0,
+        "count": 1,
+        "extra": "h6",
+        "raw": "⌀36h6",
+        "box": null
+      },
+      {
+        "kind": "fit_diam",
+        "value": 28.0,
+        "count": 1,
+        "extra": "k6",
+        "raw": "⌀28k6",
+        "box": null
+      },
+      {
+        "kind": "thread",
+        "value": 18.0,
+        "count": 1,
+        "extra": "1.5",
+        "raw": "M18×1.5",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.6,
+        "count": 4,
+        "extra": "",
+        "raw": "4 фасок 1.6×45°",
+        "box": null
+      },
+      {
+        "kind": "chamfer",
+        "value": 1.0,
+        "count": 1,
+        "extra": "",
+        "raw": "1 фасок 1×45°",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 1.6,
+        "count": 1,
+        "extra": "",
+        "raw": "R1.6",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 1.6,
+        "count": 1,
+        "extra": "",
+        "raw": "R1.6",
+        "box": null
+      }
+    ],
+    "disputes": [
+      {
+        "feature": "R1.6",
+        "kind": "fillet",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      }
+    ],
+    "clusters": [
+      {
+        "feature": "⌀16H7",
+        "kind": "bore",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀36h6",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀28k6",
+        "kind": "fit_diam",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "M18×1.5",
+        "kind": "thread",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "4 фасок 1.6×45°",
+        "kind": "chamfer",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "1 фасок 1×45°",
+        "kind": "chamfer",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "R1.6",
+        "kind": "fillet",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "R1.6",
+        "kind": "fillet",
+        "votes": [
+          "or:moonshotai/kimi-k2.5"
+        ]
+      }
+    ],
+    "score_confirmed": {
+      "expected": 7,
+      "predicted": 7,
+      "matched": 7,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "miss": [],
+      "partial_list": [],
+      "extra": []
+    },
+    "score_union": {
+      "expected": 7,
+      "predicted": 8,
+      "matched": 7,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 0.875,
+      "f1": 0.9333,
+      "miss": [],
+      "partial_list": [],
+      "extra": [
+        "R1.6"
+      ]
+    }
+  },
+  {
+    "image": "benchmark/parts/08_Плита_опорная_КП408/08_Плита_опорная_КП408_drawing.png",
+    "wall_sec": 5.79,
+    "total_cost_usd": 0.00389,
+    "active_models": 3,
+    "quorum": 2,
+    "per_model": {
+      "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M": {
+        "count": 3,
+        "sec": 1.68,
+        "cost_usd": 0.0,
+        "error": null,
+        "features": [
+          "4 отв. ⌀11",
+          "⌀4H7",
+          "R12"
+        ]
+      },
+      "or:moonshotai/kimi-k2.5": {
+        "count": 3,
+        "sec": 3.12,
+        "cost_usd": 0.0024,
+        "error": null,
+        "features": [
+          "4 отв. ⌀11",
+          "⌀40H7",
+          "R12"
+        ]
+      },
+      "or:qwen/qwen4-max": {
+        "count": 3,
+        "sec": 5.79,
+        "cost_usd": 0.00149,
+        "error": null,
+        "features": [
+          "4 отв. ⌀11",
+          "⌀40H7",
+          "R12"
+        ]
+      }
+    },
+    "confirmed": [
+      {
+        "kind": "hole_array",
+        "value": 11.0,
+        "count": 4,
+        "extra": "",
+        "raw": "4 отв. ⌀11",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 40.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀40H7",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 12.0,
+        "count": 1,
+        "extra": "",
+        "raw": "R12",
+        "box": null
+      }
+    ],
+    "union": [
+      {
+        "kind": "hole_array",
+        "value": 11.0,
+        "count": 4,
+        "extra": "",
+        "raw": "4 отв. ⌀11",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 40.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀40H7",
+        "box": null
+      },
+      {
+        "kind": "fillet",
+        "value": 12.0,
+        "count": 1,
+        "extra": "",
+        "raw": "R12",
+        "box": null
+      },
+      {
+        "kind": "bore",
+        "value": 4.0,
+        "count": 1,
+        "extra": "H7",
+        "raw": "⌀4H7",
+        "box": null
+      }
+    ],
+    "disputes": [
+      {
+        "feature": "⌀4H7",
+        "kind": "bore",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M"
+        ]
+      }
+    ],
+    "clusters": [
+      {
+        "feature": "4 отв. ⌀11",
+        "kind": "hole_array",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀40H7",
+        "kind": "bore",
+        "votes": [
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "R12",
+        "kind": "fillet",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M",
+          "or:moonshotai/kimi-k2.5",
+          "or:qwen/qwen4-max"
+        ]
+      },
+      {
+        "feature": "⌀4H7",
+        "kind": "bore",
+        "votes": [
+          "ollama:hf.co/mradermacher/MechVL-4B-RL-GGUF:Q4_K_M"
+        ]
+      }
+    ],
+    "score_confirmed": {
+      "expected": 3,
+      "predicted": 3,
+      "matched": 3,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "miss": [],
+      "partial_list": [],
+      "extra": []
+    },
+    "score_union": {
+      "expected": 3,
+      "predicted": 4,
+      "matched": 3,
+      "partial": 0,
+      "recall": 1.0,
+      "precision": 0.75,
+      "f1": 0.8571,
+      "miss": [],
+      "partial_list": [],
+      "extra": [
+        "⌀4H7"
+      ]
+    }
+  }
+]

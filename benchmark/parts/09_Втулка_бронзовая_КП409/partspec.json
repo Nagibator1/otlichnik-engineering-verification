@@ -1,0 +1,67 @@
+{
+  "part": {
+    "name": "Втулка с буртом",
+    "designation": "КП.409.001",
+    "material": "БрА9Ж4 ГОСТ 18175-78",
+    "density": 7.5,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "shaft",
+      "name": "shaft",
+      "mode": "add",
+      "axis": "X",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steps": [
+        {
+          "d": 64.0,
+          "len": 14.0,
+          "chamfer": 1.6,
+          "fit": "",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        },
+        {
+          "d": 46.0,
+          "len": 42.0,
+          "chamfer": 1.6,
+          "fit": "h7",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        }
+      ],
+      "bore": [
+        {
+          "d": 30.0,
+          "len": 56.0,
+          "fit": "H7",
+          "ra": "",
+          "key": null,
+          "chamfer": 1.6,
+          "chamfer_angle": 45.0,
+          "chamfer_both": true
+        }
+      ]
+    }
+  ]
+}

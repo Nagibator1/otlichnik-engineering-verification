@@ -1,0 +1,96 @@
+{
+  "part": {
+    "name": "Крышка подшипника глухая",
+    "designation": "КП.407.001",
+    "material": "СЧ20 ГОСТ 1412-85",
+    "density": 7.2,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "shaft",
+      "name": "shaft",
+      "mode": "add",
+      "axis": "X",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steps": [
+        {
+          "d": 124.0,
+          "len": 14.0,
+          "chamfer": 1.6,
+          "fit": "",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        },
+        {
+          "d": 82.0,
+          "len": 16.0,
+          "chamfer": 1.6,
+          "fit": "h7",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        }
+      ],
+      "bore": [
+        {
+          "d": 66.0,
+          "len": 18.0,
+          "fit": "",
+          "ra": "",
+          "key": null,
+          "chamfer": 1.6,
+          "chamfer_angle": 45.0
+        }
+      ]
+    },
+    {
+      "op": "hole",
+      "name": "hole",
+      "mode": "cut",
+      "axis": "X",
+      "at": [
+        0.0,
+        52.0,
+        0.0
+      ],
+      "d": 9.0,
+      "depth": null,
+      "dir": 1,
+      "chamfer": 0,
+      "chamfer_angle": 45.0,
+      "chamfer_both": true,
+      "pattern": {
+        "type": "circle",
+        "axis": "X",
+        "center": [
+          0,
+          0
+        ],
+        "count": 4
+      },
+      "fit": "",
+      "ra": "",
+      "datum": "",
+      "gdt": []
+    }
+  ]
+}

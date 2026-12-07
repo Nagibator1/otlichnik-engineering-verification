@@ -1,0 +1,54 @@
+{
+  "part": {
+    "name": "Кольцо упорное",
+    "designation": "КП.413.001",
+    "material": "Сталь 45 ГОСТ 1050-2013",
+    "density": 7.85,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "shaft",
+      "name": "shaft",
+      "mode": "add",
+      "axis": "X",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steps": [
+        {
+          "d": 90.0,
+          "len": 14.0,
+          "chamfer": 1.6,
+          "fit": "",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        }
+      ],
+      "bore": [
+        {
+          "d": 58.0,
+          "len": 14.0,
+          "fit": "H7",
+          "ra": "",
+          "key": null,
+          "chamfer": 1.6,
+          "chamfer_angle": 45.0,
+          "chamfer_both": true
+        }
+      ]
+    }
+  ]
+}

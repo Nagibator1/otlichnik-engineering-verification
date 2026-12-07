@@ -1,0 +1,103 @@
+{
+  "part": {
+    "name": "Колесо зубчатое",
+    "designation": "КП.402.001",
+    "material": "Сталь 40Х ГОСТ 4543-2016",
+    "density": 7.85,
+    "iso": false,
+    "process": "мехобработка",
+    "heat": "Закалка ТВЧ зубьев 48…54 HRC",
+    "rough": "Ra 6,3",
+    "scale": "",
+    "tt": []
+  },
+  "features": [
+    {
+      "op": "shaft",
+      "name": "shaft",
+      "mode": "add",
+      "axis": "X",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "steps": [
+        {
+          "d": 95.0,
+          "len": 28.0,
+          "chamfer": 1.6,
+          "fit": "h11",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": {
+            "m": 2.5,
+            "z": 36,
+            "x": 0.0,
+            "beta": 0.0,
+            "dir": "",
+            "accuracy": "7-B",
+            "d": 90.0,
+            "da": 95.0,
+            "df": 83.75,
+            "z_W": 4,
+            "W": 27.092
+          },
+          "datum": "",
+          "gdt": []
+        },
+        {
+          "d": 54.0,
+          "len": 18.0,
+          "chamfer": 1.6,
+          "fit": "",
+          "ra": "",
+          "thread": "",
+          "flats": 0.0,
+          "fillet": 0.0,
+          "gear": null,
+          "datum": "",
+          "gdt": []
+        }
+      ],
+      "bore": [
+        {
+          "d": 30.0,
+          "len": 46.0,
+          "fit": "H7",
+          "ra": "",
+          "key": {
+            "b": 8,
+            "t2": 3.3,
+            "fit": "Js9"
+          },
+          "chamfer": 1.6,
+          "chamfer_angle": 45.0,
+          "chamfer_both": true
+        }
+      ]
+    },
+    {
+      "op": "box",
+      "name": "шпоночный паз shaft",
+      "mode": "cut",
+      "at": [
+        0.0,
+        -4.0,
+        0.0
+      ],
+      "size": [
+        46.0,
+        8,
+        18.3
+      ],
+      "flat_of": [
+        "shaft",
+        -1
+      ],
+      "key_of": true
+    }
+  ]
+}

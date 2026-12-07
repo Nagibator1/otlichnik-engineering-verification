@@ -1,0 +1,167 @@
+[
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/01_Вал_ступенчатый_КП401/01_Вал_ступенчатый_КП401.pdf",
+    "expected": 6,
+    "extracted": 14,
+    "matched": 6,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/02_Колесо_зубчатое_КП402/02_Колесо_зубчатое_КП402.pdf",
+    "expected": 6,
+    "extracted": 10,
+    "matched": 6,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/03_Корпус_подшипника_КП403/03_Корпус_подшипника_КП403.pdf",
+    "expected": 4,
+    "extracted": 5,
+    "matched": 4,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/04_Стакан_подшипника_КП404/04_Стакан_подшипника_КП404.pdf",
+    "expected": 6,
+    "extracted": 9,
+    "matched": 6,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/05_Шпиндель_с_лысками_КП405/05_Шпиндель_с_лысками_КП405.pdf",
+    "expected": 7,
+    "extracted": 13,
+    "matched": 7,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/06_Фланец_присоединительный_КП406/06_Фланец_присоединительный_КП406.pdf",
+    "expected": 4,
+    "extracted": 7,
+    "matched": 4,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/07_Крышка_глухая_КП407/07_Крышка_глухая_КП407.pdf",
+    "expected": 5,
+    "extracted": 7,
+    "matched": 5,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/08_Плита_опорная_КП408/08_Плита_опорная_КП408.pdf",
+    "expected": 3,
+    "extracted": 4,
+    "matched": 3,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/09_Втулка_бронзовая_КП409/09_Втулка_бронзовая_КП409.pdf",
+    "expected": 3,
+    "extracted": 6,
+    "matched": 3,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/10_Шкив_гладкий_КП410/10_Шкив_гладкий_КП410.pdf",
+    "expected": 3,
+    "extracted": 7,
+    "matched": 3,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/11_Палец_ступенчатый_КП411/11_Палец_ступенчатый_КП411.pdf",
+    "expected": 4,
+    "extracted": 6,
+    "matched": 4,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/12_Гайка_круглая_КП412/12_Гайка_круглая_КП412.pdf",
+    "expected": 2,
+    "extracted": 3,
+    "matched": 2,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/13_Кольцо_упорное_КП413/13_Кольцо_упорное_КП413.pdf",
+    "expected": 2,
+    "extracted": 4,
+    "matched": 2,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/14_Ось_с_лысками_КП414/14_Ось_с_лысками_КП414.pdf",
+    "expected": 2,
+    "extracted": 3,
+    "matched": 2,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  },
+  {
+    "ok": true,
+    "pdf": "benchmark/parts/15_Болт_специальный_КП415/15_Болт_специальный_КП415.pdf",
+    "expected": 4,
+    "extracted": 6,
+    "matched": 4,
+    "partial": [],
+    "missing_in_pdf": [],
+    "extra_in_pdf": [],
+    "recall": 1.0
+  }
+]
